@@ -7,6 +7,8 @@ All notable changes to SED Panel will be documented here.
 ### Fixed
 - **Dark thumbnail flicker while scrolling**: windowed grid re-created every visible card on each window shift, replaying the `<img>` fade-in animation (and re-triggering lazy decode) — still-visible cards are now reused in place; fade-in animation removed
 - **Layout jumps after resizing the panel**: `_gridRowH` was measured once and never invalidated, so spacer divs kept the old row height — now re-measured and the window re-rendered on `resize`
+- **Thumbs failed (0/1706)**: AE capture set `resolutionFactor = [0.25, 0.25]`, but AE requires integer downsample factors (`[1,1]`/`[2,2]`/`[4,4]`) — the setter threw *before* `saveFrameToPng`, killing both the save and RQ fallback paths on every scene — now `[4, 4]`, wrapped in try/catch so a failed resolution change never blocks capture
+- **Poller timeout killed a healthy thumb run**: `_pyPollTimeout` was a fixed 300s while a 1706-scene run needs ~570s — timeout fired mid-run, killed `thumb_gen.exe`, and forced the (broken) AE fallback — now scaled to 2× ETA + 60s, logged per run
 
 ## [3.4.0] — 2026-09-21
 

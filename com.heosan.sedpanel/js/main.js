@@ -686,7 +686,7 @@ function _fmtDuration(sec){
 // no evalScript call ever blocks waiting for the exe to finish.
 var _pyPollTimer   = null;
 var _pyPollElapsed = 0;
-var _pyPollTimeout = 300000; // 300s (5min) max wait — thumb_gen.exe can take 1-2s per scene for 300+ scenes
+var _pyPollTimeout = 300000; // fallback; real value set per-run from ETA in _startPyResultPoller
 function _stopPyPoller(){
   if(_pyPollTimer){ clearInterval(_pyPollTimer); _pyPollTimer=null; }
 }
@@ -696,7 +696,10 @@ function _startPyResultPoller(donePath, resultsPath, errPath, expectedPaths, onD
   var renderRate = 3; // default estimate: 3 scenes/sec
   var totalScenes = S.scenes.length || 1;
   var etaTotalSec = Math.max(1, Math.round(totalScenes / renderRate));
-  _jsLog("thumb","[POLL] watching donePath="+donePath+" scenes="+totalScenes+" eta="+etaTotalSec+"s");
+  // ponytail: fixed 300s killed the exe at 1706 scenes (eta 569s) → AE fallback.
+  // Scale with ETA: 2x ETA + 60s grace.
+  _pyPollTimeout = Math.max(300000, etaTotalSec * 2000 + 60000);
+  _jsLog("thumb","[POLL] watching donePath="+donePath+" scenes="+totalScenes+" eta="+etaTotalSec+"s timeout="+Math.round(_pyPollTimeout/1000)+"s");
 
   // ═══════════════════════════════════════════════════════════
   // Phase 1 — Render: show ETA countdown while the exe writes

@@ -218,16 +218,19 @@ function _captureSaveFrame(comp, snapSec, outFile){
         comp.time = t;
         var normPath = outFile.fsName.replace(/\\/g, "/");
         var normFile = new File(normPath);
-        // v10.0: quarter res = ~16x faster saveFrameToPng
+        // v10.0: quarter res = ~16x faster saveFrameToPng.
+        // AE wants INTEGER downsample factors: [1,1] full, [2,2] half, [4,4] quarter.
+        // [0.25,0.25] throws "not a valid int" BEFORE saveFrameToPng → whole capture dies.
         var savedRes = comp.resolutionFactor;
-        comp.resolutionFactor = [0.25, 0.25];
+        try{ comp.resolutionFactor = [4, 4]; }
+        catch(re){ try{ _writeLog("thumb","[CAPTURE] resFactor skipped: "+re.toString()); }catch(le){} }
         try{
             comp.saveFrameToPng(t, normFile);
         }catch(e){
-            comp.resolutionFactor = savedRes;
+            try{ comp.resolutionFactor = savedRes; }catch(e2){}
             throw e;
         }
-        comp.resolutionFactor = savedRes;
+        try{ comp.resolutionFactor = savedRes; }catch(e3){}
         return _waitForOut(normFile, 3500);
     }catch(e){ try{ _writeLog("thumb","[CAPTURE] saveFrame failed: "+e.toString()); }catch(le){} }
     return null;
@@ -246,8 +249,8 @@ function _captureViaRQ(comp, snapSec, outFile){
         // Duplicate the comp
         miniComp=comp.duplicate();
         miniComp.name="__SED_THUMB_TMP__";
-        // v10.0: quarter res = ~16x faster RQ render
-        miniComp.resolutionFactor=[0.25,0.25];
+        // v10.0: quarter res — AE wants [4,4] (integers), not [0.25,0.25]
+        try{ miniComp.resolutionFactor=[4,4]; }catch(re){}
 
         // Trim to exactly 1 frame at the target time
         // Set duration to 1 frame (avoids timeSpan warning)
