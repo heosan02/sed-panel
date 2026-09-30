@@ -1,4 +1,4 @@
-﻿/* SED Panel v3.4 - main.js - (c) 2026 Heosan */
+﻿/* SED Panel v3.5 - main.js - (c) 2026 Heosan */
 /* global CSInterface */
 (function(){
 "use strict";
@@ -26,7 +26,7 @@ var TMP_KEY = "sed_panel_custom_tmp";
 var THUMB_MODE_KEY = "sed_panel_thumb_mode";
 var UPDATE_NOTIF_KEY = "sed_panel_update_notif";
 var UPDATE_LATER_KEY = "sed_panel_update_later_at";
-var CUR_VER = "3.4.0";
+var CUR_VER = "3.5.0";
 var GH_REPO = "heosan02/sed-panel";
 
 // ═══ i18n ══════════════════════════════════════════════
@@ -1410,7 +1410,7 @@ $("diag-btn").addEventListener("click",function(){
     if(!res){ setStatus("Diagnostics failed","warn"); return; }
 
     var lines = [];
-    lines.push("═══ SED Panel v3.4 — Full Diagnostics ═══");
+    lines.push("═══ SED Panel v3.5 — Full Diagnostics ═══");
     lines.push("");
     lines.push("AE Version    : " + (res.aeVersion||"?"));
     lines.push("");

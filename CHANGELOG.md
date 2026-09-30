@@ -2,7 +2,7 @@
 
 All notable changes to SED Panel will be documented here.
 
-## [3.4.1] — Unreleased
+## [3.5.0] — 2026-10-01
 
 ### Fixed
 - **Dark thumbnail flicker while scrolling**: windowed grid re-created every visible card on each window shift, replaying the `<img>` fade-in animation (and re-triggering lazy decode) — still-visible cards are now reused in place; fade-in animation removed

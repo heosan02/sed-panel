@@ -1,0 +1,6 @@
+# 55MB compiled binary — shipped as a release asset, not in git
+com.heosan.sedpanel/py/thumb_gen.exe
+
+# release build artifacts
+*.zip
+SED_Panel_v*_Setup.exe
