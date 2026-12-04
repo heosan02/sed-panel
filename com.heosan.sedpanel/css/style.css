@@ -1162,11 +1162,15 @@ a { color: inherit; }
 #about-modal,
 #settings-modal {
   width: 330px;
-  max-height: 88vh;
+  max-height: calc(100vh - 40px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   padding: 24px 22px 20px;
   text-align: center;
 }
+#about-modal::-webkit-scrollbar,
+#settings-modal::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .about-close-x {
   position: absolute;
   top: 12px;

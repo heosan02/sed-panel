@@ -275,6 +275,6 @@ SOCIAL MEDIA
 ====================================================
   TikTok    : https://www.tiktok.com/@heosan/
   Instagram : https://www.instagram.com/_heosan/
-  Website   : https://heosan.web.app/
+  Website   : https://heosan.my.id/
 
 ====================================================

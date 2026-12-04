@@ -13,6 +13,8 @@ All notable changes to SED Panel will be documented here.
 
 ### Fixed
 - Grid windowing row height now includes the CSS grid gap, preventing scroll drift on long scene lists
+- About/Settings modals no longer show a native scrollbar clipping the rounded corners; the modal grows to fit and remains wheel-scrollable when the panel is short
+- Website links now point to `heosan.my.id`
 
 ## [3.5.1] — 2026-12-04
 

@@ -4,7 +4,7 @@
 #define AppName "SED Panel"
 #define AppVer "3.6.0"
 #define AppPub "Heosan"
-#define AppURL "https://heosan.web.app"
+#define AppURL "https://heosan.my.id"
 #define SrcDir "com.heosan.sedpanel"
 #define DestDir "{userappdata}\Adobe\CEP\extensions\com.heosan.sedpanel"
 

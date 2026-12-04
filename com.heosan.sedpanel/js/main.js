@@ -1205,7 +1205,7 @@ $("about-overlay").addEventListener("click",function(e){
 });
 $("link-tiktok").addEventListener("click",function(e){e.preventDefault();cs.openURLInDefaultBrowser("https://www.tiktok.com/@heosan/");});
 $("link-ig").addEventListener("click",function(e){e.preventDefault();cs.openURLInDefaultBrowser("https://www.instagram.com/_heosan/");});
-$("link-web").addEventListener("click",function(e){e.preventDefault();cs.openURLInDefaultBrowser("https://heosan.web.app/");});
+$("link-web").addEventListener("click",function(e){e.preventDefault();cs.openURLInDefaultBrowser("https://heosan.my.id/");});
 
 // ═══ Update notification ═════════════════════════════
 var _latestVer = null; // tag of latest GitHub release (null = unchecked/error)

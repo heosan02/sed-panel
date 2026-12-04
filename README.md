@@ -42,7 +42,7 @@ Download the latest `SED_Panel_vX.X_Setup.exe` from [Releases](https://github.co
 
 ## Links
 
-- Website: [heosan.web.app](https://heosan.web.app)
+- Website: [heosan.my.id](https://heosan.my.id)
 - TikTok: [@heosan](https://www.tiktok.com/@heosan)
 - Instagram: [@_heosan](https://www.instagram.com/_heosan/)
 
