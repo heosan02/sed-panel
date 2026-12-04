@@ -26,7 +26,7 @@ var TMP_KEY = "sed_panel_custom_tmp";
 var THUMB_MODE_KEY = "sed_panel_thumb_mode";
 var UPDATE_NOTIF_KEY = "sed_panel_update_notif";
 var UPDATE_LATER_KEY = "sed_panel_update_later_at";
-var CUR_VER = "3.5.0";
+var CUR_VER = "3.5.1";
 var GH_REPO = "heosan02/sed-panel";
 
 // ═══ i18n ══════════════════════════════════════════════

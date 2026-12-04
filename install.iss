@@ -2,7 +2,7 @@
 ; Build: ISCC install.iss
 
 #define AppName "SED Panel"
-#define AppVer "3.5.0"
+#define AppVer "3.5.1"
 #define AppPub "Heosan"
 #define AppURL "https://heosan.web.app"
 #define SrcDir "com.heosan.sedpanel"
@@ -18,7 +18,7 @@ DisableDirPage=yes
 DisableProgramGroupPage=yes
 UninstallFilesDir={app}\uninst
 OutputDir=.
-OutputBaseFilename=SED_Panel_v3.5_Setup
+OutputBaseFilename=SED_Panel_v3.5.1_Setup
 Compression=lzma2
 SolidCompression=yes
 PrivilegesRequired=lowest

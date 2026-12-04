@@ -9,6 +9,10 @@
   CHANGELOG
 ====================================================
 
+v3.5.1 — lihat CHANGELOG.md untuk riwayat versi lengkap.
+  - FIX: Posisi scroll grid & daftar scene tidak lagi melompat ke atas
+    setelah Merge Scene.
+
 v3.5.0 — lihat CHANGELOG.md untuk riwayat versi lengkap.
   - FIX: Thumbnail gagal total ("Thumbs failed", 0/N) — AE butuh
     faktor integer untuk resolutionFactor ([4,4] = quarter res),

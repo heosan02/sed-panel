@@ -2,6 +2,11 @@
 
 All notable changes to SED Panel will be documented here.
 
+## [3.5.1] — 2026-12-04
+
+### Fixed
+- **Merge Scene jumped the scene list to the top**: `refreshGrid` cleared the grid before reading `scrollTop`, so the read was already clamped to 0 — merge now preserves both grid and list scroll offsets, re-renders the grid window around the same row, and restores the position instantly (CSS `scroll-behavior: smooth` would animate from the top)
+
 ## [3.5.0] — 2026-10-01
 
 ### Fixed
