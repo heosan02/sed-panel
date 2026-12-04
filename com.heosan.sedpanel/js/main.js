@@ -301,6 +301,15 @@ var S={
 
 // ═══ DOM helpers ════════════════════════════════════════
 var $=function(id){return document.getElementById(id);};
+// ponytail: CSS sets scroll-behavior:smooth on scroll panes — restoring a
+// preserved position must not animate from the top first.
+function _scrollInstant(el, top){
+  if(!el) return;
+  var sb = el.style.scrollBehavior;
+  el.style.scrollBehavior = "auto";
+  try{ el.scrollTop = top; }catch(e){}
+  el.style.scrollBehavior = sb;
+}
 // Safe addEventListener: skip jika elemen null (prevents crash chain)
 function _on(id,ev,fn){ var el=$(id); if(el) el.addEventListener(ev,fn); }
 function evalScript(sc,cb){cs.evalScript(sc,function(r){if(cb)cb(r);});}
@@ -1820,7 +1829,7 @@ $("merge-btn").addEventListener("click",function(){
     S.selected = newSelected;
     S.activeIdx = -1;
     setThumbCount(newDone);
-    refreshAll();
+    refreshAll(true); // keep grid/list scroll where the user merged
 
     setStatus(t("merge_ok",{groups:res.groupsMerged, total:S.scenes.length}),"ok");
     _jsLog("thumb","[MERGE] groups="+res.groupsMerged+" removedMarkers="+res.removedMarkers+" total="+S.scenes.length);
@@ -2073,10 +2082,13 @@ function refreshInfoBar(){
   mb.textContent=mk?t("marked_btn"):t("mark");
   mb.className=mk?"mark-toggle marked":"mark-toggle";
 }
-function refreshAll(){refreshList();refreshGrid();refreshStats();refreshInfoBar();}
+function refreshAll(keepScroll){refreshList(keepScroll);refreshGrid(null,keepScroll);refreshStats();refreshInfoBar();}
 
-function refreshList(){
-  var tb=$("scene-tbody");tb.innerHTML="";
+function refreshList(keepScroll){
+  var tb=$("scene-tbody");
+  var wrap=$("scene-list-wrap");
+  var keepTop = (keepScroll && wrap) ? wrap.scrollTop : 0;
+  tb.innerHTML="";
   if(!S.detectDone||!S.scenes.length){
     tb.innerHTML='<tr><td colspan="4" class="list-empty">'+t("no_scenes")+'</td></tr>';return;
   }
@@ -2094,6 +2106,7 @@ function refreshList(){
     frag.appendChild(tr);
   });
   tb.appendChild(frag);
+  if(keepTop){ _scrollInstant(wrap, keepTop); }
   if(S.activeIdx>=0){
     var rows=tb.querySelectorAll("tr");
     if(rows[S.activeIdx])rows[S.activeIdx].scrollIntoView({block:"nearest"});
@@ -2275,15 +2288,17 @@ function _gridBindScroll(){
   }, false);
 }
 
-function refreshGrid(cb){
+function refreshGrid(cb, keepScroll){
   var token = ++_gridRefreshToken;
   void token;
   _gridStopObserver();
+  var scroller = $("grid-scroll");
+  // read BEFORE clearing the grid — innerHTML="" clamps scrollTop to 0
+  var keepTop = (keepScroll && scroller) ? scroller.scrollTop : 0;
   var grid=$("grid");grid.innerHTML="";
   _cardEls = {}; _gridWinFirst = 0; _gridWinLast = -1;
   grid.style.gridTemplateColumns="repeat("+S.cols+",1fr)";
-  var scroller = $("grid-scroll");
-  if(scroller){ try{ scroller.scrollTop = 0; }catch(e){} }
+  if(scroller && !keepScroll){ try{ scroller.scrollTop = 0; }catch(e){} }
   if(!S.detectDone||!S.scenes.length){
     var e=document.createElement("div");e.className="grid-empty";
     e.textContent=t("no_scenes");grid.appendChild(e);
@@ -2299,13 +2314,16 @@ function refreshGrid(cb){
   }
   grid.appendChild(frag);
   _gridMeasureRow();
+  var totalRows = Math.ceil(S.scenes.length / cols);
+  var firstRow = (keepTop > 0 && _gridRowH) ? Math.min(totalRows - 1, Math.floor(keepTop / _gridRowH)) : 0;
   if(_gridRowH && firstBatch < S.scenes.length){
     var visRows = _gridVisibleRows();
-    _gridRenderWindow(0, Math.min(Math.ceil(S.scenes.length / cols) - 1, visRows + 6));
+    _gridRenderWindow(Math.max(0, firstRow - 4), Math.min(totalRows - 1, firstRow + visRows + 6));
   } else {
     _gridWinLast = Math.ceil(firstBatch / cols) - 1;
   }
   _gridBindScroll();
+  if(keepTop){ _scrollInstant(scroller, keepTop); }
   if(cb) setTimeout(cb, 0);
 }
 
