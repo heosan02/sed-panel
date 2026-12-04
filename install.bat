@@ -1,10 +1,10 @@
 @echo off
 setlocal EnableDelayedExpansion
-title SED Panel CEP v3.5 - Installer
+title SED Panel CEP v3.6 - Installer
 
 echo.
 echo  =====================================================
-echo   SED Panel CEP  v3.5  ^|  Auto Installer
+echo   SED Panel CEP  v3.6  ^|  Auto Installer
 echo   Multi-Layer Read Markers  ^|  Thumbnail Multi-Layer  ^|  Merge Cut Layers
 echo   (c) 2026 Heosan
 echo  =====================================================
@@ -147,7 +147,7 @@ if "!ALL_OK!" == "0" (
 
 :: -- SELESAI ----------------------------------------------------
 echo  =====================================================
-echo   INSTALASI SELESAI!  SED Panel CEP v3.5
+echo   INSTALASI SELESAI!  SED Panel CEP v3.6
 echo  =====================================================
 echo.
 echo  Terinstall di: !DEST!

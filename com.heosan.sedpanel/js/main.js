@@ -1,4 +1,4 @@
-﻿/* SED Panel v3.5 - main.js - (c) 2026 Heosan */
+﻿/* SED Panel v3.6 - main.js - (c) 2026 Heosan */
 /* global CSInterface */
 (function(){
 "use strict";
@@ -26,7 +26,7 @@ var TMP_KEY = "sed_panel_custom_tmp";
 var THUMB_MODE_KEY = "sed_panel_thumb_mode";
 var UPDATE_NOTIF_KEY = "sed_panel_update_notif";
 var UPDATE_LATER_KEY = "sed_panel_update_later_at";
-var CUR_VER = "3.5.1";
+var CUR_VER = "3.6.0";
 var GH_REPO = "heosan02/sed-panel";
 
 // ═══ i18n ══════════════════════════════════════════════
@@ -37,15 +37,16 @@ var T={
     layer:"LAYER", detect:"DETECT SCENES", read_marker:"Read Markers",
     scenes:"SCENES", marked:"MARKED",
     th_in:"IN", th_dur:"DUR", no_scenes:"No scenes yet.",
-    all:"All", none:"None", clear_marker:"✕ Markers",
-    split_all:"Cut All Cut Points", split_sel:"Cut Selected Only",
+    empty_hint:"Select a video layer, then run Detect Scenes.",
+    all:"All", none:"None", clear_marker:"Clear",
+    split_all:"Cut All", split_sel:"Cut Selected",
     keep_sel:"Delete All Except Selected",
     export_rq:"Export → Render Queue",
-    scene:"SCENE", dur:"DUR", mark:"○ Mark", marked_btn:"✔ Marked",
-    go_frame:"Go to Frame", gen_thumbs:"🖼 Thumbs", clean_tmp:"🗑 Tmp",
-    grid_hint:"Ctrl+click=mark · Dbl=mark", col:"Col",
+    scene:"SCENE", dur:"DUR", mark:"Mark", marked_btn:"Marked",
+    go_frame:"Go to Frame", gen_thumbs:"Thumbs", clean_tmp:"Clean",
+    grid_hint:"Hover to scrub · Ctrl-click to mark", col:"Col",
     about_desc:"Scene Edit Detection Panel for Adobe After Effects.",
-    language:"Language:", close:"Close",
+    language:"Language", close:"Close",
     update_notif:"Update Notification",
     update_notif_desc:"Check for new SED Panel releases on GitHub.",
     update_on:"On", update_off:"Off", update_uptodate:"Up to date",
@@ -111,7 +112,7 @@ var T={
     thumb_mode_lazy:"Lazy (AE) — generate one-by-one, no popup",
     thumb_mode_saved:"Thumbnail mode saved.",
     // Merge Scene (v8.3)
-    merge_scenes:"⛓ Merge Scene",
+    merge_scenes:"Merge",
     merge_modal_title:"Merge Scene",
     merge_need_2:"Select at least 2 scenes to merge.",
     merge_need_adjacent:"None of the selected scenes are adjacent.\nMerge requires at least 2 scenes next to each other (e.g. 1+2 or 5+6+7).",
@@ -122,10 +123,10 @@ var T={
     merge_ok:"✓ {groups} group(s) merged → {total} scene(s) total.",
     merge_fail:"Merge failed.",
     ob_h_merge:"Merge Scene",
-    ob_merge_desc:"<strong>How to use:</strong><br>1. Mark 2+ <strong>adjacent</strong> scenes (Ctrl+Click or Double-click).<br>2. Click <strong>⛓ Merge Scene</strong> — a confirmation dialog will appear.<br>3. Click OK — the scenes are combined into one, AE markers are merged, and the thumbnail from the first scene is preserved.",
+    ob_merge_desc:"<strong>How to use:</strong><br>1. Mark 2+ <strong>adjacent</strong> scenes (Ctrl+Click or Double-click).<br>2. Click <strong>Merge</strong> — a confirmation dialog will appear.<br>3. Click OK — the scenes are combined into one, AE markers are merged, and the thumbnail from the first scene is preserved.",
     ob_merge_tip:"Only adjacent scenes can merge (e.g. 1+2 or 5+6+7). Non-adjacent picks (e.g. 1+5) are skipped. Multiple separate adjacent groups (1+2 and 5+6) can be merged in one click.",
     // Onboarding slides
-    ob_back:"← Back", ob_next:"Next →", ob_start:"✓ Start Using",
+    ob_back:"Back", ob_next:"Next", ob_start:"Start Using", onboard_skip:"Skip",
     ae_no_detect:"Scene Edit Detection is not available in this AE version.",
     ae_upgrade_hint:"Update AE to version 2022 or newer, or wait for the next patch.",
     ae_detect_ok:"Scene Edit Detection ready (AE {name})",
@@ -140,7 +141,7 @@ var T={
     ob_detect_tip:"After Effects will automatically create markers at every detected cut point on the layer.",
     ob_read_desc:"Already have markers from AE manual detection?<br>Click <strong>Read Markers</strong> to read existing markers.",
     ob_read_tip:"Layer → Scene Edit Detection → Create Layer Markers → OK, then click Read Markers.",
-    ob_nav_desc:"<strong>Click</strong> a scene card → select and move CTI to that scene.<br><strong>Ctrl+Click</strong> or <strong>Double-click</strong> → mark for export.<br><strong>Thumbnails</strong> appear after clicking 🖼 Thumbs.",
+    ob_nav_desc:"<strong>Click</strong> a scene card → select and move CTI to that scene.<br><strong>Ctrl+Click</strong> or <strong>Double-click</strong> → mark for export.<br><strong>Thumbnails</strong> appear after clicking Thumbs.",
     ob_nav_tip:"Use ⏮ ◀ ▶ ⏭ buttons at the top for quick navigation between scenes.",
     ob_cut_desc:"<strong>Cut All Cut Points</strong> → split layer at all cut points (1 layer per scene).<br><strong>Cut Selected Only</strong> → split only at marked scene cut points.",
     ob_cut_tip:"After splitting, layers cannot be automatically restored — but Ctrl+Z works.",
@@ -148,7 +149,7 @@ var T={
     ob_keep_tip:"This operation <strong>cannot be undone</strong>! Make sure marked scenes are correct before executing.",
     ob_export_desc:"Mark scenes to render, then click <strong>Export → Render Queue</strong>.<br>Each scene becomes a separate composition in AE Render Queue.",
     ob_export_tip:"After export, open Window → Render Queue, set output path, then Render All.",
-    ob_thumb_desc:"Click <strong>🖼 Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.",
+    ob_thumb_desc:"Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.",
     ob_thumb_tip:"Thumbnails are rendered to the temp folder, then automatically cleaned after reading. Lazy mode is best for quick previews; Fast mode is best for speed with large scene counts.",
     ob_ready_desc:"All main features explained.<br>Open <strong>About → Tutorial</strong> anytime to reopen this guide.",
     ob_ready_tip:"Set language and temp folder in Settings. Custom temp folder helps with thumbnails if AE cannot write to the extension folder.",
@@ -159,15 +160,16 @@ var T={
     layer:"LAYER", detect:"DETEKSI SCENE", read_marker:"Baca Marker",
     scenes:"SCENES", marked:"DITANDAI",
     th_in:"IN", th_dur:"DUR", no_scenes:"Belum ada scene.",
-    all:"Semua", none:"Kosong", clear_marker:"✕ Marker",
-    split_all:"Potong Semua Cut Points", split_sel:"Potong Hanya Terpilih",
+    empty_hint:"Pilih layer video, lalu jalankan Deteksi Scene.",
+    all:"Semua", none:"Kosong", clear_marker:"Hapus",
+    split_all:"Potong Semua", split_sel:"Potong Terpilih",
     keep_sel:"Hapus Selain Terpilih",
     export_rq:"Export → Render Queue",
-    scene:"SCENE", dur:"DUR", mark:"○ Mark", marked_btn:"✔ Ditandai",
-    go_frame:"Go to Frame", gen_thumbs:"🖼 Thumbs", clean_tmp:"🗑 Tmp",
-    grid_hint:"Ctrl+klik=tandai · Dbl=tandai", col:"Kol",
+    scene:"SCENE", dur:"DUR", mark:"Mark", marked_btn:"Ditandai",
+    go_frame:"Go to Frame", gen_thumbs:"Thumbs", clean_tmp:"Bersih",
+    grid_hint:"Hover untuk scrub · Ctrl-klik tandai", col:"Kol",
     about_desc:"Scene Edit Detection Panel untuk Adobe After Effects.",
-    language:"Bahasa:", close:"Tutup",
+    language:"Bahasa", close:"Tutup",
     update_notif:"Notifikasi Update",
     update_notif_desc:"Cek rilis baru SED Panel di GitHub.",
     update_on:"Nyala", update_off:"Mati", update_uptodate:"Terbaru",
@@ -233,7 +235,7 @@ var T={
     thumb_mode_lazy:"Lazy (AE) — generate satu per satu, tanpa popup",
     thumb_mode_saved:"Mode thumbnail disimpan.",
     // Merge Scene (v8.3)
-    merge_scenes:"⛓ Gabungkan Scene",
+    merge_scenes:"Gabung",
     merge_modal_title:"Gabungkan Scene",
     merge_need_2:"Pilih minimal 2 scene untuk digabungkan.",
     merge_need_adjacent:"Tidak ada scene terpilih yang berdekatan.\nMerge membutuhkan minimal 2 scene yang bersebelahan (contoh: 1+2 atau 5+6+7).",
@@ -244,10 +246,10 @@ var T={
     merge_ok:"✓ {groups} grup digabung → total {total} scene.",
     merge_fail:"Gabungkan scene gagal.",
     ob_h_merge:"Gabungkan Scene",
-    ob_merge_desc:"<strong>Cara pakai:</strong><br>1. Tandai 2+ scene yang <strong>berdekatan</strong> (Ctrl+Klik atau Dobel-klik).<br>2. Klik <strong>⛓ Gabungkan Scene</strong> — akan muncul dialog konfirmasi.<br>3. Klik OK — scene akan digabung jadi satu, marker AE akan digabung, dan thumbnail dari scene pertama akan dipakai.",
+    ob_merge_desc:"<strong>Cara pakai:</strong><br>1. Tandai 2+ scene yang <strong>berdekatan</strong> (Ctrl+Klik atau Dobel-klik).<br>2. Klik <strong>Gabung</strong> — akan muncul dialog konfirmasi.<br>3. Klik OK — scene akan digabung jadi satu, marker AE akan digabung, dan thumbnail dari scene pertama akan dipakai.",
     ob_merge_tip:"Hanya scene berdekatan yang bisa digabung (contoh: 1+2 atau 5+6+7). Scene tidak berdekatan (contoh: 1+5) otomatis dilewati. Beberapa grup berdekatan terpisah (1+2 dan 5+6) bisa digabung dalam satu klik.",
     // Onboarding slides
-    ob_back:"← Kembali", ob_next:"Berikutnya →", ob_start:"✓ Mulai",
+    ob_back:"Kembali", ob_next:"Berikutnya", ob_start:"Mulai", onboard_skip:"Lewati",
     ae_no_detect:"Scene Edit Detection tidak tersedia di versi AE ini.",
     ae_upgrade_hint:"Update AE ke versi 2022 atau lebih baru, atau tunggu patch selanjutnya.",
     ae_detect_ok:"Scene Edit Detection siap (AE {name})",
@@ -262,7 +264,7 @@ var T={
     ob_detect_tip:"After Effects akan otomatis membuat marker di setiap cut point yang terdeteksi pada layer.",
     ob_read_desc:"Sudah punya marker dari deteksi manual AE?<br>Klik <strong>Baca Marker</strong> untuk membaca marker yang sudah ada.",
     ob_read_tip:"Layer → Scene Edit Detection → Create Layer Markers → OK, lalu klik Baca Marker.",
-    ob_nav_desc:"<strong>Klik</strong> kartu scene → pilih dan pindah CTI ke scene tersebut.<br><strong>Ctrl+Klik</strong> atau <strong>Dobel-klik</strong> → tandai untuk export.<br><strong>Thumbnail</strong> statis akan tampil setelah Anda klik tombol 🖼 Thumbs.",
+    ob_nav_desc:"<strong>Klik</strong> kartu scene → pilih dan pindah CTI ke scene tersebut.<br><strong>Ctrl+Klik</strong> atau <strong>Dobel-klik</strong> → tandai untuk export.<br><strong>Thumbnail</strong> statis akan tampil setelah Anda klik tombol Thumbs.",
     ob_nav_tip:"Gunakan tombol ⏮ ◀ ▶ ⏭ di atas untuk navigasi cepat antar scene.",
     ob_cut_desc:"<strong>Potong Semua Cut Points</strong> → split layer di semua cut point (1 layer per scene).<br><strong>Potong Hanya Terpilih</strong> → split hanya di cut point scene yang ditandai.",
     ob_cut_tip:"Setelah split, layer yang sudah terpotong tidak bisa dikembalikan otomatis — tapi bisa Ctrl+Z.",
@@ -270,7 +272,7 @@ var T={
     ob_keep_tip:"Operasi ini <strong>tidak bisa di-undo</strong>! Pastikan scene yang ditandai sudah benar sebelum eksekusi.",
     ob_export_desc:"Tandai scene yang ingin dirender, lalu klik <strong>Export → Render Queue</strong>.<br>Setiap scene akan menjadi komposisi terpisah di Render Queue AE.",
     ob_export_tip:"Setelah export, buka Window → Render Queue, atur output path, lalu Render All.",
-    ob_thumb_desc:"Klik <strong>🖼 Thumbs</strong> untuk generate thumbnail dari setiap scene.<br><strong>Mode Fast</strong> (default) pakai thumb_gen.exe — generate semua sekaligus dengan popup progres.<br><strong>Mode Lazy</strong> pakai AE saveFrameToPng — thumbnail muncul satu per satu tanpa popup.<br>Ganti mode di <strong>Settings → Mode Thumbnail</strong>.",
+    ob_thumb_desc:"Klik <strong>Thumbs</strong> untuk generate thumbnail dari setiap scene.<br><strong>Mode Fast</strong> (default) pakai thumb_gen.exe — generate semua sekaligus dengan popup progres.<br><strong>Mode Lazy</strong> pakai AE saveFrameToPng — thumbnail muncul satu per satu tanpa popup.<br>Ganti mode di <strong>Settings → Mode Thumbnail</strong>.",
     ob_thumb_tip:"Thumbnail dirender ke folder temp, lalu dibersihkan otomatis. Mode Lazy cocok untuk preview cepat; Mode Fast paling cepat untuk jumlah scene besar.",
     ob_ready_desc:"Semua fitur utama sudah dijelaskan.<br>Buka <strong>About → Tutorial</strong> kapan saja untuk membuka panduan ini lagi.",
     ob_ready_tip:"Atur bahasa dan folder temp di Settings. Folder temp kustom membantu thumbnail jika AE tidak bisa menulis ke folder ekstensi.",
@@ -487,13 +489,11 @@ function obGoTo(n){
   });
   obCurrent=n;
   $("ob-prev").disabled=(n===0);
-  $("ob-prev").setAttribute("data-i18n", "ob_back");
+  var prevLabel=$("ob-prev").querySelector("[data-i18n]");
+  if(prevLabel) prevLabel.setAttribute("data-i18n","ob_back");
   var nextBtn=$("ob-next");
-  if(n===OB_TOTAL-1){
-    nextBtn.setAttribute("data-i18n","ob_start");
-  } else {
-    nextBtn.setAttribute("data-i18n","ob_next");
-  }
+  var nextLabel=nextBtn.querySelector("[data-i18n]");
+  if(nextLabel) nextLabel.setAttribute("data-i18n", n===OB_TOTAL-1 ? "ob_start" : "ob_next");
   applyI18n();
 }
 
@@ -1419,7 +1419,7 @@ $("diag-btn").addEventListener("click",function(){
     if(!res){ setStatus("Diagnostics failed","warn"); return; }
 
     var lines = [];
-    lines.push("═══ SED Panel v3.5 — Full Diagnostics ═══");
+    lines.push("═══ SED Panel v3.6 - Full Diagnostics ═══");
     lines.push("");
     lines.push("AE Version    : " + (res.aeVersion||"?"));
     lines.push("");
@@ -2043,7 +2043,7 @@ function updateMarkUI(idx){
   if(row){
     row.classList.toggle("marked",marked);
     var cell=row.querySelector(".mark-cell");
-    if(cell) cell.textContent=marked?"✔":"";
+    if(cell) cell.innerHTML=marked?"<svg class='icon icon-sm'><use href='#i-check'/></svg>":"";
   }
   var card=getGridCard(idx);
   if(card){
@@ -2053,7 +2053,7 @@ function updateMarkUI(idx){
     if(marked&&!badge&&thumb){
       badge=document.createElement("span");
       badge.className="card-thumb-mark";
-      badge.textContent="✔";
+      badge.innerHTML="<svg class='icon icon-sm'><use href='#i-check'/></svg>";
       thumb.appendChild(badge);
     } else if(!marked&&badge){
       badge.parentNode.removeChild(badge);
@@ -2086,10 +2086,13 @@ function refreshAll(keepScroll){refreshList(keepScroll);refreshGrid(null,keepScr
 
 function refreshList(keepScroll){
   var tb=$("scene-tbody");
+  var tbl=$("scene-list");
   var wrap=$("scene-list-wrap");
   var keepTop = (keepScroll && wrap) ? wrap.scrollTop : 0;
+  if(tbl) tbl.classList.remove("is-empty");
   tb.innerHTML="";
   if(!S.detectDone||!S.scenes.length){
+    if(tbl) tbl.classList.add("is-empty");
     tb.innerHTML='<tr><td colspan="4" class="list-empty">'+t("no_scenes")+'</td></tr>';return;
   }
   var selSet = new Set(S.selected);
@@ -2102,7 +2105,7 @@ function refreshList(keepScroll){
     tr.innerHTML="<td>"+pad3(sc.index)+"</td>"+
       "<td class='tc-cell'>"+sc.start_tc+"</td>"+
       "<td class='tc-cell'>"+sc.dur_str+"</td>"+
-      "<td class='mark-cell'>"+(selSet.has(i)?"✔":"")+"</td>";
+      "<td class='mark-cell'>"+(selSet.has(i)?"<svg class='icon icon-sm'><use href='#i-check'/></svg>":"")+"</td>";
     frag.appendChild(tr);
   });
   tb.appendChild(frag);
@@ -2149,7 +2152,7 @@ function _gridBuildCard(sc, i, selSet){
   card.innerHTML=
     "<div class='card-thumb'>"+imgHTML+
       "<span class='card-thumb-tc'>"+sc.start_tc+"</span>"+
-      (mk?"<span class='card-thumb-mark'>✔</span>":"")+
+      (mk?"<span class='card-thumb-mark'><svg class='icon icon-sm'><use href='#i-check'/></svg></span>":"")+
       "<div class='card-play-track'><div class='card-play-bar'></div></div>"+
     "</div>"+
     "<div class='card-meta'>"+
@@ -2196,7 +2199,11 @@ function _gridMeasureRow(){
   var grid = $("grid");
   var card = grid ? grid.querySelector(".scene-card") : null;
   var h = card ? card.offsetHeight : 0;
-  if(h > 40) _gridRowH = h;
+  if(h > 40){
+    var gap = 0;
+    try{ gap = parseFloat(getComputedStyle(grid).rowGap) || 0; }catch(e){}
+    _gridRowH = h + gap;
+  }
   return _gridRowH;
 }
 
@@ -2301,7 +2308,10 @@ function refreshGrid(cb, keepScroll){
   if(scroller && !keepScroll){ try{ scroller.scrollTop = 0; }catch(e){} }
   if(!S.detectDone||!S.scenes.length){
     var e=document.createElement("div");e.className="grid-empty";
-    e.textContent=t("no_scenes");grid.appendChild(e);
+    e.innerHTML="<div class='empty-icon'><svg class='icon'><use href='#i-film'/></svg></div>"+
+      "<div class='empty-title'>"+t("no_scenes")+"</div>"+
+      "<div class='empty-hint'>"+t("empty_hint")+"</div>";
+    grid.appendChild(e);
     if(cb) cb();
     return;
   }

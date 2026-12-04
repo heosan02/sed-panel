@@ -2,6 +2,18 @@
 
 All notable changes to SED Panel will be documented here.
 
+## [3.6.0] — 2026-12-05
+
+### Changed
+- **Full UI/UX redesign**: warm graphite palette with one sea-glass accent, Instrument Sans + Geist Mono typography, a coherent SVG icon set replacing emoji, a wider sidebar, and a pinned action footer so Cut / Delete / Export stay visible at any panel height
+- **Scene list readability**: fixed column widths, roomier rows, clearer active/marked states, and a centered empty state
+- **Responsive layout**: compact sidebar under 760px, hidden hint under 980px, tighter spacing on short panels
+- **i18n structure**: button labels moved to inner spans so switching language no longer wipes icons or hover markup; shorter, clearer action labels
+- **Onboarding / About / Settings**: restyled modals, switch-style update toggle, SVG slide icons, and a guided empty state
+
+### Fixed
+- Grid windowing row height now includes the CSS grid gap, preventing scroll drift on long scene lists
+
 ## [3.5.1] — 2026-12-04
 
 ### Fixed

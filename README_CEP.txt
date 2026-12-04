@@ -1,5 +1,5 @@
 ====================================================
-  SED Panel CEP  v3.5
+  SED Panel CEP  v3.6
   Scene Edit Detection Panel — Adobe After Effects
   (c) 2026 Heosan
 ====================================================
@@ -8,6 +8,12 @@
 ====================================================
   CHANGELOG
 ====================================================
+
+v3.6.0 — lihat CHANGELOG.md untuk riwayat versi lengkap.
+  - UI/UX redesain: palet warm graphite, tipografi Instrument Sans,
+    ikon SVG konsisten, sidebar lebih lebar, action footer selalu tampil.
+  - Perbaikan: posisi scroll grid & daftar scene tidak melompat ke atas
+    setelah Merge Scene.
 
 v3.5.1 — lihat CHANGELOG.md untuk riwayat versi lengkap.
   - FIX: Posisi scroll grid & daftar scene tidak lagi melompat ke atas

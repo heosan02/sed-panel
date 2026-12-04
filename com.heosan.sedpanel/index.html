@@ -2,43 +2,71 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"/>
-  <title>SED Panel v3.5</title>
+  <title>SED Panel v3.6.0</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3.6.0"/>
 </head>
 <body>
+
+<!-- ═══ ICON SPRITE ═══ -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 2.8v10.4L13.2 8 5 2.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 16 16"><path d="M4.2 2.6h7.6v11l-3.8-2.7-3.8 2.7v-11Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 16 16"><rect x="2.4" y="3" width="11.2" height="10" rx="1.8"/><circle cx="6" cy="6.4" r="1.2"/><path d="m3.2 12 3.5-3.4 2.4 2.2 1.9-1.7 2.4 2.6"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 16 16"><path d="M6.4 2.4 7.3 4.9 9.8 5.8 7.3 6.7 6.4 9.2 5.5 6.7 3 5.8 5.5 4.9 6.4 2.4Z"/><path d="m11.6 8.8.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6.6-1.5Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M6.4 9.6 9.6 6.4"/><path d="M5.3 11.7 4 13a2.2 2.2 0 0 1-3.1-3.1L2.2 8.6"/><path d="M10.7 4.3 12 3a2.2 2.2 0 0 1 3.1 3.1l-1.3 1.3"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 16 16"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M5.5 10.5 13 3M10.5 10.5 3 3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M3 4.2h10M6.2 4.2V2.7h3.6v1.5M4.6 4.2l.5 9.1h5.8l.5-9.1M6.6 6.6v4.3M9.4 6.6v4.3"/></symbol>
+  <symbol id="i-film" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.6"/><path d="M5.2 3v10M10.8 3v10M2 6.2h3.2M2 9.8h3.2M10.8 6.2H14M10.8 9.8H14"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5.5" cy="4.5" r="1.5" fill="currentColor" stroke="currentColor"/><circle cx="10.5" cy="8" r="1.5" fill="currentColor" stroke="currentColor"/><circle cx="6.5" cy="11.5" r="1.5" fill="currentColor" stroke="currentColor"/></symbol>
+  <symbol id="i-help" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M6.2 6.2a1.9 1.9 0 0 1 3.7.5c0 1.3-1.9 1.4-1.9 2.6"/><circle cx="8" cy="11.6" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 16 16"><path d="M13.2 8A5.2 5.2 0 1 1 11.6 4.3"/><path d="M13.4 2.4v3.2h-3.2"/></symbol>
+  <symbol id="i-image-off" viewBox="0 0 16 16"><path d="m2.4 2.4 11.2 11.2"/><path d="M3.2 5.4v6.1a1.7 1.7 0 0 0 1.7 1.7h6"/><path d="M5.2 3.2h6a1.7 1.7 0 0 1 1.7 1.7v4.7"/><path d="m3.4 11.2 2.8-2.7 1.7 1.6"/></symbol>
+  <symbol id="i-skip-back" viewBox="0 0 16 16"><path d="M4 3.2v9.6"/><path d="M12.5 3.2 5.6 8l6.9 4.8V3.2Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 16 16"><path d="M10.2 3.2 5.4 8l4.8 4.8"/></symbol>
+  <symbol id="i-next" viewBox="0 0 16 16"><path d="m5.8 3.2 4.8 4.8-4.8 4.8"/></symbol>
+  <symbol id="i-skip-forward" viewBox="0 0 16 16"><path d="M12 3.2v9.6"/><path d="M3.5 3.2 10.4 8l-6.9 4.8V3.2Z"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 16 16"><path d="M9.8 3.4 5.2 8l4.6 4.6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 16 16"><path d="m6.2 3.4 4.6 4.6-4.6 4.6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.2 3.4 3.4L13 4.8"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 16 16"><path d="M8 2.2 14.4 13.4H1.6L8 2.2Z"/><path d="M8 6.2v3.3"/><circle cx="8" cy="11.5" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-info" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 7.2v4"/><circle cx="8" cy="4.9" r=".6" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-external" viewBox="0 0 16 16"><path d="M9.2 2.8H13v3.8M13 2.8 7.4 8.4"/><path d="M11.2 9.2v2.6a1.2 1.2 0 0 1-1.2 1.2H3.8a1.2 1.2 0 0 1-1.2-1.2V5.6a1.2 1.2 0 0 1 1.2-1.2h2.6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 16 16"><path d="M2.4 4.6A1.6 1.6 0 0 1 4 3h2.1l1.5 1.6h4.4A1.6 1.6 0 0 1 13.6 6.2v4.9a1.6 1.6 0 0 1-1.6 1.6H4a1.6 1.6 0 0 1-1.6-1.6V4.6Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 16 16"><path d="M3 3.4h3.3A1.7 1.7 0 0 1 8 5.1v8a1.7 1.7 0 0 0-1.7-1.7H3V3.4Z"/><path d="M13 3.4H9.7A1.7 1.7 0 0 0 8 5.1v8a1.7 1.7 0 0 1 1.7-1.7H13V3.4Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4"/><path d="m10.4 10.4 3.2 3.2"/></symbol>
+  <symbol id="i-music" viewBox="0 0 16 16"><path d="M9.6 2.5v7.2a2.4 2.4 0 1 1-1.5-2.2"/><path d="M9.6 2.5c.4 1.6 1.4 2.5 3.1 2.7"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 16 16"><rect x="2.4" y="3.4" width="11.2" height="9.2" rx="2"/><circle cx="8" cy="8" r="2.5"/><circle cx="11.6" cy="5.2" r=".55" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c1.8 1.7 2.5 3.7 2.5 6S9.8 12.3 8 14M8 2C6.2 3.7 5.5 5.7 5.5 8S6.2 12.3 8 14"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 16 16"><path d="m3 2.2 9.4 6.2-4.2.8L6 13.4 3 2.2Z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.4" y="2.4" width="4.4" height="4.4" rx="1"/><rect x="9.2" y="2.4" width="4.4" height="4.4" rx="1"/><rect x="2.4" y="9.2" width="4.4" height="4.4" rx="1"/><rect x="9.2" y="9.2" width="4.4" height="4.4" rx="1"/></symbol>
+</svg>
 
 <!-- ═══════════════════════════════════════════════════════
      ONBOARDING TUTORIAL OVERLAY (first-time only)
 ═══════════════════════════════════════════════════════ -->
 <div id="onboard-overlay" class="hidden">
-  <div id="onboard-box">
+  <div id="onboard-box" role="dialog" aria-modal="true" aria-labelledby="onboard-title">
     <div id="onboard-header">
-            <div class="logo-icon-stepper">
+      <div class="logo-icon-stepper">
         <svg width="100%" height="100%" viewBox="8 15 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="29" width="68" height="38" rx="6"
-    fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
-  <rect x="23" y="31" width="13" height="33" rx="6.5"
-    fill="white" fill-opacity=".95"
-    transform="rotate(-10 29.5 47.5)"/>
-  <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
-  <rect x="60" y="34" width="13" height="27" rx="6.5"
-    fill="white" fill-opacity=".80"
-    transform="rotate(-10 66.5 47.5)"/>
-  <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
-</svg>
+          <rect x="14" y="29" width="68" height="38" rx="6" fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
+          <rect x="23" y="31" width="13" height="33" rx="6.5" fill="white" fill-opacity=".95" transform="rotate(-10 29.5 47.5)"/>
+          <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
+          <rect x="60" y="34" width="13" height="27" rx="6.5" fill="white" fill-opacity=".80" transform="rotate(-10 66.5 47.5)"/>
+          <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
+        </svg>
       </div>
-      <span id="onboard-title">SED Panel v3.5</span>
-      <button id="onboard-skip" class="ob-skip">Skip</button>
+      <span id="onboard-title">SED Panel v3.6.0</span>
+      <button id="onboard-skip" class="ob-skip" data-i18n="onboard_skip">Skip</button>
     </div>
 
-    <!-- Slides -->
     <div id="onboard-slides">
-
       <div class="ob-slide active" data-slide="0">
-        <div class="ob-slide-icon">🎬</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-film"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_welcome">Welcome to SED Panel</div>
         <div class="ob-slide-p" data-i18n="ob_welcome_desc">Scene Edit Detection panel for Adobe After Effects.<br>Automatic scene cut detection, quick navigation, and easy scene export.</div>
         <div class="ob-mini-panel">
@@ -52,149 +80,121 @@
       </div>
 
       <div class="ob-slide" data-slide="1">
-        <div class="ob-slide-icon">▶</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-play"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_detect">DETECT SCENES</div>
         <div class="ob-slide-p" data-i18n="ob_detect_desc">Select a video layer in the AE Timeline, then click <strong>DETECT SCENES</strong>.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_detect_tip">After Effects will automatically create markers at every detected cut point on the layer.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="2">
-        <div class="ob-slide-icon">📌</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-bookmark"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_read">Read Markers</div>
         <div class="ob-slide-p" data-i18n="ob_read_desc">Already have markers from AE manual detection?<br>Click <strong>Read Markers</strong> to read existing markers.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_read_tip">Layer → Scene Edit Detection → Create Layer Markers → OK, then click Read Markers.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="3">
-        <div class="ob-slide-icon">🖱️</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-cursor"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_nav">Scene Navigation</div>
-        <div class="ob-slide-p" data-i18n="ob_nav_desc"><strong>Click</strong> a scene card → select and move CTI to that scene.<br><strong>Ctrl+Click</strong> or <strong>Double-click</strong> → mark for export.<br><strong>Thumbnails</strong> appear after clicking 🖼 Thumbs.</div>
+        <div class="ob-slide-p" data-i18n="ob_nav_desc"><strong>Click</strong> a scene card → select and move CTI to that scene.<br><strong>Ctrl+Click</strong> or <strong>Double-click</strong> → mark for export.<br><strong>Thumbnails</strong> appear after clicking Thumbs.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
-          <span data-i18n="ob_nav_tip">Use ⏮ ◀ ▶ ⏭ buttons at the top for quick navigation between scenes.</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
+          <span data-i18n="ob_nav_tip">Use the transport buttons at the top for quick navigation between scenes.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="4">
-        <div class="ob-slide-icon">✂</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-scissors"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_cut">Cut Layer</div>
         <div class="ob-slide-p" data-i18n="ob_cut_desc"><strong>Cut All Cut Points</strong> → split layer at all cut points (1 layer per scene).<br><strong>Cut Selected Only</strong> → split only at marked scene cut points.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">⚠</span>
+          <svg class="icon icon-sm ob-tip-icon warn"><use href="#i-warning"/></svg>
           <span data-i18n="ob_cut_tip">After splitting, layers cannot be automatically restored — but Ctrl+Z works.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="5">
-        <div class="ob-slide-icon">🗑</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-trash"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_keep">Delete Except Selected</div>
         <div class="ob-slide-p" data-i18n="ob_keep_desc">Mark scenes you want to <strong>keep</strong>, then click <strong>Delete All Except Selected</strong>.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">⚠</span>
+          <svg class="icon icon-sm ob-tip-icon warn"><use href="#i-warning"/></svg>
           <span data-i18n="ob_keep_tip">This operation <strong>cannot be undone</strong>! Make sure marked scenes are correct before executing.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="6">
-        <div class="ob-slide-icon">🎬</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-film"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_export">Export to Render Queue</div>
         <div class="ob-slide-p" data-i18n="ob_export_desc">Mark scenes to render, then click <strong>Export → Render Queue</strong>.<br>Each scene becomes a separate composition in AE Render Queue.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_export_tip">After export, open Window → Render Queue, set output path, then Render All.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="7">
-        <div class="ob-slide-icon">🖼</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-image"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_thumb">Thumbnail Preview</div>
-        <div class="ob-slide-p" data-i18n="ob_thumb_desc">Click <strong>🖼 Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.</div>
+        <div class="ob-slide-p" data-i18n="ob_thumb_desc">Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_thumb_tip">Thumbnails are rendered to the temp folder, then automatically cleaned after reading. Lazy mode is best for quick previews; Fast mode is best for speed with large scene counts.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="8">
-        <div class="ob-slide-icon">⛓</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-link"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_merge">Merge Scene</div>
-        <div class="ob-slide-p" data-i18n="ob_merge_desc">Mark 2 or more <strong>adjacent</strong> scenes, then click <strong>⛓ Gabungkan Scene</strong> to combine them into one scene and one marker.</div>
+        <div class="ob-slide-p" data-i18n="ob_merge_desc">Mark 2 or more <strong>adjacent</strong> scenes, then click <strong>Merge</strong> to combine them into one scene and one marker.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">⚠</span>
+          <svg class="icon icon-sm ob-tip-icon warn"><use href="#i-warning"/></svg>
           <span data-i18n="ob_merge_tip">Only adjacent scenes can be merged (e.g. 1+2 or 5+6+7). Non-adjacent picks (e.g. 1+5) are skipped automatically, and if nothing is adjacent a warning will appear.</span>
         </div>
       </div>
 
       <div class="ob-slide" data-slide="9">
-        <div class="ob-slide-icon">✅</div>
-        <div class="ob-slide-h" data-i18n="ob_h_ready">Ready to Use!</div>
+        <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-check"/></svg></div>
+        <div class="ob-slide-h" data-i18n="ob_h_ready">Ready to Use</div>
         <div class="ob-slide-p" data-i18n="ob_ready_desc">All main features explained.<br>Open <strong>About → Tutorial</strong> anytime to reopen this guide.</div>
         <div class="ob-tip">
-          <span class="ob-tip-icon">💡</span>
+          <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_ready_tip">Set language and temp folder in Settings. Custom temp folder helps with thumbnails if AE cannot write to the extension folder.</span>
         </div>
         <div class="ob-mini-panel">
           <span class="ob-mini-label">Temp Folder</span>
           <div class="temp-row">
             <span id="ob-temp-path" class="temp-path">Default</span>
-            <button id="ob-temp-pick" class="mini-btn">Pilih Folder</button>
+            <button id="ob-temp-pick" class="mini-btn">
+              <svg class="icon icon-sm"><use href="#i-folder"/></svg>
+              <span data-i18n="choose_folder">Choose Folder</span>
+            </button>
           </div>
         </div>
       </div>
+    </div>
 
-    </div><!-- /slides -->
-
-    <!-- Stepper indicator -->
     <div id="ob-steps">
-      <div class="ob-step active" data-step="1">
-        <span class="ob-step-num"><span>1</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="2">
-        <span class="ob-step-num"><span>2</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="3">
-        <span class="ob-step-num"><span>3</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="4">
-        <span class="ob-step-num"><span>4</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="5">
-        <span class="ob-step-num"><span>5</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="6">
-        <span class="ob-step-num"><span>6</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="7">
-        <span class="ob-step-num"><span>7</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="8">
-        <span class="ob-step-num"><span>8</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="9">
-        <span class="ob-step-num"><span>9</span></span>
-        <span class="ob-step-connector"></span>
-      </div>
-      <div class="ob-step" data-step="10">
-        <span class="ob-step-num"><span>10</span></span>
-      </div>
+      <div class="ob-step active" data-step="1"><span class="ob-step-num"><span>1</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="2"><span class="ob-step-num"><span>2</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="3"><span class="ob-step-num"><span>3</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="4"><span class="ob-step-num"><span>4</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="5"><span class="ob-step-num"><span>5</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="6"><span class="ob-step-num"><span>6</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="7"><span class="ob-step-num"><span>7</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="8"><span class="ob-step-num"><span>8</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="9"><span class="ob-step-num"><span>9</span></span><span class="ob-step-connector"></span></div>
+      <div class="ob-step" data-step="10"><span class="ob-step-num"><span>10</span></span></div>
     </div>
     <div id="onboard-nav">
-      <button id="ob-prev" class="ob-btn-nav" disabled data-i18n="ob_back">← Back</button>
-      <button id="ob-next" class="ob-btn-nav ob-btn-primary" data-i18n="ob_next">Next →</button>
+      <button id="ob-prev" class="ob-btn-nav" disabled><svg class="icon icon-sm"><use href="#i-chevron-left"/></svg><span data-i18n="ob_back">Back</span></button>
+      <button id="ob-next" class="ob-btn-nav ob-btn-primary"><span data-i18n="ob_next">Next</span><svg class="icon icon-sm"><use href="#i-chevron-right"/></svg></button>
     </div>
   </div>
 </div>
@@ -205,77 +205,78 @@
 <div id="app">
 
   <!-- ═══ SIDEBAR ═══ -->
-  <div id="sidebar">
+  <aside id="sidebar">
+    <div id="sidebar-top">
     <div id="logo">
       <div id="logo-icon">
         <svg width="100%" height="100%" viewBox="8 15 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="29" width="68" height="38" rx="6"
-    fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
-  <rect x="23" y="31" width="13" height="33" rx="6.5"
-    fill="white" fill-opacity=".95"
-    transform="rotate(-10 29.5 47.5)"/>
-  <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
-  <rect x="60" y="34" width="13" height="27" rx="6.5"
-    fill="white" fill-opacity=".80"
-    transform="rotate(-10 66.5 47.5)"/>
-  <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
-</svg>
+          <rect x="14" y="29" width="68" height="38" rx="6" fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
+          <rect x="23" y="31" width="13" height="33" rx="6.5" fill="white" fill-opacity=".95" transform="rotate(-10 29.5 47.5)"/>
+          <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
+          <rect x="60" y="34" width="13" height="27" rx="6.5" fill="white" fill-opacity=".80" transform="rotate(-10 66.5 47.5)"/>
+          <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
+        </svg>
       </div>
       <div id="logo-text">
         <span id="logo-title">SED PANEL</span>
-        <span id="logo-ver">v3.5</span>
+        <span id="logo-ver">v3.6.0</span>
       </div>
-      <button id="settings-btn" class="icon-btn" title="Settings" style="margin-left:auto">⚙</button>
-      <button id="about-btn" class="icon-btn" title="About">?</button>
+      <button id="settings-btn" class="icon-btn" title="Settings" aria-label="Settings"><svg class="icon"><use href="#i-settings"/></svg></button>
+      <button id="about-btn" class="icon-btn" title="About" aria-label="About"><svg class="icon"><use href="#i-help"/></svg></button>
     </div>
 
     <div id="status-wrap">
       <div id="status-dot"></div>
-      <div id="status" data-i18n="status_idle">Select a video layer → Detect</div>
+      <div id="status" data-i18n="status_idle" aria-live="polite">Select a video layer → Detect</div>
     </div>
 
     <div class="field-row">
       <span class="field-label" data-i18n="layer">LAYER</span>
       <div class="field-value-row">
         <span id="layer-name" class="field-value">—</span>
-        <button id="rf-btn" class="icon-btn" title="Refresh layer">↻</button>
-        <button id="reset-thumb-btn" class="icon-btn" title="Reset thumbnails">🗑</button>
+        <button id="rf-btn" class="icon-btn" title="Refresh layer" aria-label="Refresh layer"><svg class="icon"><use href="#i-refresh"/></svg></button>
+        <button id="reset-thumb-btn" class="icon-btn" title="Reset thumbnails" aria-label="Reset thumbnails"><svg class="icon"><use href="#i-image-off"/></svg></button>
       </div>
     </div>
 
-    <!-- detect-wrap: shows either btn or AE-upgrade notice depending on AE version -->
     <div id="detect-wrap">
-      <button id="detect-btn" class="btn-detect btn-i">
-        <span class="bi-text">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" style="flex-shrink:0">
-            <polygon points="2,1 11,6 2,11"/>
-          </svg>
-          <span data-i18n="detect">DETECT SCENES</span>
-        </span>
-        <span class="bi-hover"><span>Detect</span><span>→</span></span>
+      <button id="detect-btn" class="btn-detect" type="button">
+        <svg class="icon"><use href="#i-play"/></svg>
+        <span data-i18n="detect">DETECT SCENES</span>
       </button>
-      <!-- Shown on AE < 2022: detect not available -->
       <div id="ae-compat-notice" style="display:none">
-        <div class="ae-compat-icon">⚠</div>
+        <svg class="icon ae-compat-icon"><use href="#i-warning"/></svg>
         <div class="ae-compat-text" data-i18n="ae_no_detect">Scene Edit Detection tidak tersedia di versi AE ini.</div>
         <div class="ae-compat-sub" data-i18n="ae_upgrade_hint">Update AE ke versi 2022 atau lebih baru, atau tunggu patch selanjutnya.</div>
         <div id="ae-compat-ver" class="ae-compat-ver"></div>
       </div>
     </div>
-    <!-- Read Markers row: read btn + cancel (shown only while loading) -->
+
     <div class="btn-row btn-row-read">
-      <button id="read-btn" class="btn-read btn-i" data-i18n="read_marker"><span class="bi-text">Read Markers</span><span class="bi-hover"><span>Read</span><span>→</span></span></button>
-      <button id="read-cancel-btn" class="btn-cancel-side" style="display:none" title="Cancel">✕</button>
+      <button id="read-btn" class="btn-read tool-btn" type="button">
+        <svg class="icon"><use href="#i-bookmark"/></svg>
+        <span data-i18n="read_marker">Read Markers</span>
+      </button>
+      <button id="read-cancel-btn" class="btn-cancel-side" style="display:none" title="Cancel" aria-label="Cancel"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
     </div>
-    <!-- Thumbs row: thumb btn + cancel + clean -->
+
     <div class="btn-row btn-row-thumb">
-      <button id="thumb-btn" class="btn-thumb-side" data-i18n="gen_thumbs">🖼 Thumbs</button>
-      <button id="thumb-cancel-btn" class="btn-cancel-side" style="display:none" title="Cancel">✕</button>
-      <button id="clean-btn" class="btn-clean-side" data-i18n="clean_tmp">🗑 Tmp</button>
+      <button id="thumb-btn" class="btn-thumb-side tool-btn" type="button">
+        <svg class="icon"><use href="#i-image"/></svg>
+        <span data-i18n="gen_thumbs">Thumbs</span>
+      </button>
+      <button id="thumb-cancel-btn" class="btn-cancel-side" style="display:none" title="Cancel" aria-label="Cancel"><svg class="icon icon-sm"><use href="#i-x"/></svg></button>
+      <button id="clean-btn" class="btn-clean-side tool-btn" type="button">
+        <svg class="icon"><use href="#i-sparkles"/></svg>
+        <span data-i18n="clean_tmp">Clean</span>
+      </button>
     </div>
-    <!-- Merge Scene row: combine adjacent selected scenes into one -->
+
     <div class="btn-row btn-row-merge">
-      <button id="merge-btn" class="btn-merge-side btn-i" data-i18n="merge_scenes"><span class="bi-text">⛓ Gabungkan Scene</span><span class="bi-hover"><span>Merge</span><span>→</span></span></button>
+      <button id="merge-btn" class="btn-merge-side tool-btn" type="button">
+        <svg class="icon"><use href="#i-link"/></svg>
+        <span data-i18n="merge_scenes">Merge</span>
+      </button>
     </div>
 
     <div id="stats-row">
@@ -293,6 +294,8 @@
       </div>
     </div>
 
+    </div><!-- /sidebar-top -->
+
     <div id="scene-list-wrap">
       <table id="scene-list">
         <thead>
@@ -300,7 +303,7 @@
             <th>#</th>
             <th data-i18n="th_in">IN</th>
             <th data-i18n="th_dur">DUR</th>
-            <th>✔</th>
+            <th><svg class="icon icon-sm"><use href="#i-check"/></svg></th>
           </tr>
         </thead>
         <tbody id="scene-tbody">
@@ -309,41 +312,46 @@
       </table>
     </div>
 
-    <div class="btn-row">
-      <button id="sel-all-btn"  class="btn-sm" data-i18n="all">All</button>
-      <button id="sel-none-btn" class="btn-sm" data-i18n="none">None</button>
-      <button id="clr-btn"      class="btn-sm btn-sm-danger" data-i18n="clear_marker">✕ Markers</button>
+    <div id="sidebar-footer">
+      <div class="btn-row">
+        <button id="sel-all-btn" class="btn-sm" data-i18n="all">All</button>
+        <button id="sel-none-btn" class="btn-sm" data-i18n="none">None</button>
+        <button id="clr-btn" class="btn-sm btn-sm-danger">
+          <svg class="icon icon-sm"><use href="#i-x"/></svg>
+          <span data-i18n="clear_marker">Clear</span>
+        </button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div id="actions">
+        <div class="action-pair">
+          <button id="split-all-btn" class="action-btn" type="button" title="Split layer at all detected cut points">
+            <svg class="icon"><use href="#i-scissors"/></svg>
+            <span data-i18n="split_all">Cut All</span>
+          </button>
+          <button id="split-sel-btn" class="action-btn" type="button" title="Split only at marked cut points">
+            <svg class="icon"><use href="#i-scissors"/></svg>
+            <span data-i18n="split_sel">Cut Selected</span>
+          </button>
+        </div>
+        <button id="keep-sel-btn" class="action-btn action-btn-warn" type="button" title="Delete every scene except the marked ones">
+          <svg class="icon"><use href="#i-trash"/></svg>
+          <span data-i18n="keep_sel">Delete All Except Selected</span>
+        </button>
+        <button id="export-btn" class="action-btn action-btn-accent" type="button" title="Add marked scenes to the AE Render Queue">
+          <svg class="icon"><use href="#i-film"/></svg>
+          <span data-i18n="export_rq">Export → Render Queue</span>
+        </button>
+      </div>
+
+      <div id="credit">© 2026 Heosan · @heosan</div>
     </div>
-
-    <div class="divider"></div>
-
-    <div id="actions">
-      <button id="split-all-btn" class="action-btn btn-i">
-        <span class="bi-text"><span class="action-icon">✂</span><span data-i18n="split_all">Cut All Cut Points</span></span>
-        <span class="bi-hover"><span>Cut All</span><span>→</span></span>
-      </button>
-      <button id="split-sel-btn" class="action-btn btn-i">
-        <span class="bi-text"><span class="action-icon">✂</span><span data-i18n="split_sel">Cut Selected Only</span></span>
-        <span class="bi-hover"><span>Cut</span><span>→</span></span>
-      </button>
-      <button id="keep-sel-btn" class="action-btn action-btn-warn btn-i">
-        <span class="bi-text"><span class="action-icon">🗑</span><span data-i18n="keep_sel">Delete All Except Selected</span></span>
-        <span class="bi-hover"><span>Delete</span><span>→</span></span>
-      </button>
-
-      <button id="export-btn" class="action-btn action-btn-accent btn-i">
-        <span class="bi-text"><span class="action-icon">🎬</span><span data-i18n="export_rq">Export → Render Queue</span></span>
-        <span class="bi-hover"><span>Export</span><span>→</span></span>
-      </button>
-    </div>
-
-    <div id="credit">© 2026 Heosan · @heosan</div>
-  </div>
+  </aside>
 
   <!-- ═══ MAIN ═══ -->
-  <div id="main">
+  <main id="main">
     <div id="topbar">
-      <!-- Row 1: Scene # + Mark + Transport -->
       <div id="topbar-row1">
         <div id="scene-info-primary">
           <div class="info-chip" id="chip-scene">
@@ -354,15 +362,14 @@
         </div>
         <div id="transport">
           <div class="t-group">
-            <button id="nav-first" class="t-btn">⏮</button>
-            <button id="nav-prev"  class="t-btn">◀</button>
+            <button id="nav-first" class="t-btn" title="First scene" aria-label="First scene"><svg class="icon icon-sm"><use href="#i-skip-back"/></svg></button>
+            <button id="nav-prev" class="t-btn" title="Previous scene" aria-label="Previous scene"><svg class="icon icon-sm"><use href="#i-prev"/></svg></button>
             <span id="slide-counter">— / —</span>
-            <button id="nav-next"  class="t-btn">▶</button>
-            <button id="nav-last"  class="t-btn">⏭</button>
+            <button id="nav-next" class="t-btn" title="Next scene" aria-label="Next scene"><svg class="icon icon-sm"><use href="#i-next"/></svg></button>
+            <button id="nav-last" class="t-btn" title="Last scene" aria-label="Last scene"><svg class="icon icon-sm"><use href="#i-skip-forward"/></svg></button>
           </div>
         </div>
       </div>
-      <!-- Row 2: IN OUT DUR collapsible -->
       <div id="topbar-row2" class="inout-row">
         <span class="chip-label">IN</span>
         <span class="chip-val mono" id="info-in">—</span>
@@ -376,80 +383,79 @@
     </div>
 
     <div id="grid-header">
-      <span id="grid-title">SCENES</span>
+      <span id="grid-title"><svg class="icon icon-sm"><use href="#i-grid"/></svg> SCENES</span>
       <span id="thumb-progress" class="thumb-progress hidden"></span>
-      <span id="grid-hint" data-i18n="grid_hint">Hover=playback · Ctrl+click=mark · Dbl=mark</span>
+      <span id="grid-hint" data-i18n="grid_hint">Hover to scrub · Ctrl-click to mark</span>
       <div id="col-switcher">
         <span class="col-label" data-i18n="col">Col</span>
-        <button data-n="2" class="col-btn">2</button>
-        <button data-n="3" class="col-btn active">3</button>
-        <button data-n="4" class="col-btn">4</button>
-        <button data-n="5" class="col-btn">5</button>
+        <button data-n="2" class="col-btn" title="2 columns">2</button>
+        <button data-n="3" class="col-btn active" title="3 columns">3</button>
+        <button data-n="4" class="col-btn" title="4 columns">4</button>
+        <button data-n="5" class="col-btn" title="5 columns">5</button>
       </div>
     </div>
 
     <div id="grid-scroll">
       <div id="grid">
-        <div class="grid-empty" data-i18n="no_scenes">No scenes yet.</div>
+        <div class="grid-empty">
+          <div class="empty-icon"><svg class="icon"><use href="#i-film"/></svg></div>
+          <div class="empty-title" data-i18n="no_scenes">No scenes yet.</div>
+          <div class="empty-hint" data-i18n="empty_hint">Select a video layer, then run Detect Scenes.</div>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 </div>
 
 <!-- ═══════════════════════════════════════════════════════
      ABOUT MODAL
 ═══════════════════════════════════════════════════════ -->
 <div id="about-overlay" class="overlay hidden">
-  <div id="about-modal">
-    <button id="about-close-x" class="about-close-x">×</button>
+  <div id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-name">
+    <button id="about-close-x" class="about-close-x" aria-label="Close">×</button>
 
     <div id="about-logo">
       <div id="about-logo-icon">
         <svg width="100%" height="100%" viewBox="8 15 80 68" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="14" y="29" width="68" height="38" rx="6"
-    fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
-  <rect x="23" y="31" width="13" height="33" rx="6.5"
-    fill="white" fill-opacity=".95"
-    transform="rotate(-10 29.5 47.5)"/>
-  <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
-  <rect x="60" y="34" width="13" height="27" rx="6.5"
-    fill="white" fill-opacity=".80"
-    transform="rotate(-10 66.5 47.5)"/>
-  <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
-</svg>
+          <rect x="14" y="29" width="68" height="38" rx="6" fill="none" stroke="white" stroke-opacity=".35" stroke-width="2.5"/>
+          <rect x="23" y="31" width="13" height="33" rx="6.5" fill="white" fill-opacity=".95" transform="rotate(-10 29.5 47.5)"/>
+          <circle cx="26" cy="27" r="7.5" fill="white" fill-opacity=".95"/>
+          <rect x="60" y="34" width="13" height="27" rx="6.5" fill="white" fill-opacity=".80" transform="rotate(-10 66.5 47.5)"/>
+          <circle cx="63" cy="30" r="7.5" fill="white" fill-opacity=".80"/>
+        </svg>
       </div>
     </div>
     <div id="about-name">SED PANEL</div>
-    <div id="about-version">v3.5.0 · Multi-Layer · Scene Edit Detection</div>
+    <div id="about-version">v3.6.0 · Multi-Layer · Scene Edit Detection</div>
     <div id="about-desc" data-i18n="about_desc">Scene Edit Detection Panel for Adobe After Effects.</div>
 
-    <!-- Links -->
     <div id="about-links">
-      <a href="#" class="about-link" id="link-tiktok"><span class="link-icon">📱</span>TikTok @heosan</a>
-      <a href="#" class="about-link" id="link-ig"><span class="link-icon">📷</span>Instagram @_heosan</a>
-      <a href="#" class="about-link" id="link-web"><span class="link-icon">🌐</span>heosan.web.app</a>
+      <a href="#" class="about-link" id="link-tiktok"><svg class="icon"><use href="#i-music"/></svg>TikTok @heosan<svg class="icon icon-sm link-ext"><use href="#i-external"/></svg></a>
+      <a href="#" class="about-link" id="link-ig"><svg class="icon"><use href="#i-camera"/></svg>Instagram @_heosan<svg class="icon icon-sm link-ext"><use href="#i-external"/></svg></a>
+      <a href="#" class="about-link" id="link-web"><svg class="icon"><use href="#i-globe"/></svg>heosan.web.app<svg class="icon icon-sm link-ext"><use href="#i-external"/></svg></a>
     </div>
 
-    <!-- Tutorial button -->
     <button id="open-tutorial-btn" class="about-section-btn about-section-tutorial">
-      📖 <span data-i18n="tutorial_btn">Tutorial — Panduan Penggunaan</span>
+      <svg class="icon"><use href="#i-book"/></svg>
+      <span data-i18n="tutorial_btn">Tutorial — Panduan Penggunaan</span>
     </button>
 
-    <!-- Update notification toggle -->
     <div class="about-section-title">UPDATE</div>
     <div id="update-notif-row">
       <div id="update-notif-info">
         <div id="update-notif-label" data-i18n="update_notif">Update Notification</div>
         <div id="update-notif-desc" data-i18n="update_notif_desc">Check for new SED Panel releases on GitHub.</div>
       </div>
-      <button id="update-notif-toggle" class="toggle-btn on" data-state="on">On</button>
+      <button id="update-notif-toggle" class="toggle-btn on" data-state="on" aria-label="Toggle update notification">On</button>
     </div>
     <button id="update-status-btn" class="update-status-btn check">Check</button>
 
-    <!-- System section -->
-    <div class="about-section-title" data-i18n="system_title">SISTEM</div>
+    <div class="about-section-title" data-i18n="system_title">SYSTEM</div>
     <div id="system-btns">
-      <button id="diag-btn"        class="about-sys-btn">🔍 <span data-i18n="diag_btn">Diagnose Render</span></button>
+      <button id="diag-btn" class="about-sys-btn">
+        <svg class="icon"><use href="#i-search"/></svg>
+        <span data-i18n="diag_btn">Diagnose Render</span>
+      </button>
     </div>
 
     <div id="about-credits">
@@ -465,14 +471,14 @@
 
 <!-- SETTINGS MODAL -->
 <div id="settings-overlay" class="overlay hidden">
-  <div id="settings-modal">
-    <button id="settings-close-x" class="about-close-x">×</button>
+  <div id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <button id="settings-close-x" class="about-close-x" aria-label="Close">×</button>
 
-    <div class="settings-title" data-i18n="settings_title">Settings</div>
+    <div class="settings-title" id="settings-title" data-i18n="settings_title">Settings</div>
     <div class="settings-desc" data-i18n="settings_desc">Panel preferences and thumbnail temp folder.</div>
 
     <div class="settings-section">
-      <div class="settings-section-title" data-i18n="language">Language:</div>
+      <div class="settings-section-title" data-i18n="language">Language</div>
       <div id="lang-switcher">
         <button id="lang-en" class="lang-btn active">English</button>
         <button id="lang-id" class="lang-btn">Indonesia</button>
@@ -484,7 +490,10 @@
       <div class="settings-note" data-i18n="temp_folder_desc">Used for thumbnail render files. Choose a writable folder if AE cannot write to the extension folder.</div>
       <div class="temp-picker">
         <span id="temp-path" class="temp-path">Default</span>
-        <button id="temp-pick-btn" class="mini-btn" data-i18n="choose_folder">Choose Folder</button>
+        <button id="temp-pick-btn" class="mini-btn">
+          <svg class="icon icon-sm"><use href="#i-folder"/></svg>
+          <span data-i18n="choose_folder">Choose Folder</span>
+        </button>
       </div>
       <button id="temp-clear-btn" class="about-sys-btn" data-i18n="use_default_temp">Use Default Temp Folder</button>
     </div>
@@ -510,8 +519,8 @@
 
 <!-- THUMBNAIL LOADING MODAL -->
 <div id="thumb-progress-overlay" class="overlay hidden">
-  <div id="thumb-progress-modal">
-    <div id="thumb-progress-icon">🖼</div>
+  <div id="thumb-progress-modal" role="dialog" aria-modal="true">
+    <div id="thumb-progress-icon"><svg class="modal-icon"><use href="#i-image"/></svg></div>
     <div id="thumb-progress-title" data-i18n="thumb_modal_title">Generating Thumbnails</div>
     <div id="thumb-progress-bar-track">
       <div id="thumb-progress-bar-fill"></div>
@@ -524,8 +533,8 @@
 
 <!-- MERGE SCENE WARNING / CONFIRM MODAL -->
 <div id="merge-overlay" class="overlay hidden">
-  <div id="merge-modal">
-    <div id="merge-modal-icon">⛓</div>
+  <div id="merge-modal" role="dialog" aria-modal="true">
+    <div id="merge-modal-icon"><svg class="modal-icon"><use href="#i-link"/></svg></div>
     <div id="merge-modal-title" data-i18n="merge_modal_title">Merge Scene</div>
     <div id="merge-modal-msg" data-i18n="merge_need_adjacent">Select at least 2 adjacent scenes to merge.</div>
     <button id="merge-modal-close" data-i18n="close">Close</button>
@@ -534,8 +543,8 @@
 
 <!-- RQ EXPORT FREEZE WARNING MODAL -->
 <div id="rq-warn-overlay" class="overlay hidden">
-  <div id="rq-warn-modal">
-    <div id="rq-warn-icon">⚠️</div>
+  <div id="rq-warn-modal" role="dialog" aria-modal="true">
+    <div id="rq-warn-icon"><svg class="modal-icon warn"><use href="#i-warning"/></svg></div>
     <div id="rq-warn-title" data-i18n="rq_warn_title">Export Many Scenes?</div>
     <div id="rq-warn-msg" data-i18n="rq_warn_msg">Menambahkan banyak scene ke Render Queue berpotensi freeze AE sebentar. Lanjutkan?</div>
     <div class="rq-warn-btns">
@@ -547,8 +556,8 @@
 
 <!-- UPDATE NOTIFICATION POPUP -->
 <div id="update-overlay" class="overlay hidden">
-  <div id="update-modal">
-    <div id="update-modal-icon">🔄</div>
+  <div id="update-modal" role="dialog" aria-modal="true">
+    <div id="update-modal-icon"><svg class="modal-icon"><use href="#i-refresh"/></svg></div>
     <div id="update-modal-title" data-i18n="update_title">Update Available</div>
     <div id="update-modal-msg" data-i18n="update_msg">A new version of SED Panel is available!</div>
     <div id="update-modal-detail">—</div>
@@ -562,6 +571,6 @@
 
 <canvas id="click-spark-canvas"></canvas>
 <script src="js/CSInterface.js"></script>
-<script src="js/main.js?v=3.5.0"></script>
+<script src="js/main.js?v=3.6.0"></script>
 </body>
 </html>
