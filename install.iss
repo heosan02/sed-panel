@@ -2,7 +2,7 @@
 ; Build: ISCC install.iss
 
 #define AppName "SED Panel"
-#define AppVer "3.6.0"
+#define AppVer "3.6.1"
 #define AppPub "Heosan"
 #define AppURL "https://heosan.my.id"
 #define SrcDir "com.heosan.sedpanel"

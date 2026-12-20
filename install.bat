@@ -136,6 +136,11 @@ if exist "!DEST!\py\thumb_gen.exe" (
 ) else (
     echo   [WARN] py\thumb_gen.exe HILANG - thumbnail pakai AE fallback
 )
+if exist "!DEST!\py\ffmpeg.exe" (
+    echo   [OK] py\ffmpeg.exe
+) else (
+    echo   [WARN] py\ffmpeg.exe HILANG - thumbnail pakai AE fallback
+)
 echo.
 
 if "!ALL_OK!" == "0" (

@@ -1,6 +1,10 @@
-# 55MB compiled binary — shipped as a release asset, not in git
+﻿# compiled thumbnail helpers - shipped as release assets, not in git
 com.heosan.sedpanel/py/thumb_gen.exe
+com.heosan.sedpanel/py/ffmpeg.exe
 
 # release build artifacts
 *.zip
 SED_Panel_v*_Setup.exe
+
+# rust build output
+rust/thumb_gen/target/

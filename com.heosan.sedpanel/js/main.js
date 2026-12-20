@@ -1,4 +1,4 @@
-﻿/* SED Panel v3.6 - main.js - (c) 2026 Heosan */
+/* SED Panel v3.6 - main.js - (c) 2026 Heosan */
 /* global CSInterface */
 (function(){
 "use strict";
@@ -26,7 +26,7 @@ var TMP_KEY = "sed_panel_custom_tmp";
 var THUMB_MODE_KEY = "sed_panel_thumb_mode";
 var UPDATE_NOTIF_KEY = "sed_panel_update_notif";
 var UPDATE_LATER_KEY = "sed_panel_update_later_at";
-var CUR_VER = "3.6.0";
+var CUR_VER = "3.6.1";
 var GH_REPO = "heosan02/sed-panel";
 
 // ═══ i18n ══════════════════════════════════════════════
@@ -669,7 +669,7 @@ function _resolveThumbGen(cb){
 
 // ── Thumbnail pipeline — async polling engine ─────────────
 //
-// Uses thumb_gen.exe (cv2.VideoCapture) via async file-based bridge.
+// Uses thumb_gen.exe (Rust + ffmpeg sidecar) via async file-based bridge.
 // The exe writes results JSON to disk; JS polls for the flag file.
 // This keeps AE fully responsive while the exe processes all frames.
 
@@ -695,41 +695,46 @@ function _fmtDuration(sec){
 // no evalScript call ever blocks waiting for the exe to finish.
 var _pyPollTimer   = null;
 var _pyPollElapsed = 0;
-var _pyPollTimeout = 300000; // fallback; real value set per-run from ETA in _startPyResultPoller
+var _pyLastDone    = -1;   // last frame count seen in the progress file
+var _pyLastChange  = 0;    // timestamp of the last new frame
+var _PY_STALL_MS   = 180000; // fail only when no new frame arrives for 3 min
 function _stopPyPoller(){
   if(_pyPollTimer){ clearInterval(_pyPollTimer); _pyPollTimer=null; }
 }
-function _startPyResultPoller(donePath, resultsPath, errPath, expectedPaths, onDone, onFail){
+function _readProgressFile(path){
+  if(!path) return null;
+  try{
+    var rd = window.cep.fs.readFile(path.replace(/\\/g,"/"));
+    if(!rd || rd.err !== 0 || !rd.data) return null;
+    return JSON.parse(rd.data);
+  }catch(e){ return null; }
+}
+function _startPyResultPoller(donePath, resultsPath, errPath, progressPath, expectedPaths, onDone, onFail){
   _stopPyPoller();
   _pyPollElapsed = 0;
-  var renderRate = 3; // default estimate: 3 scenes/sec
-  var totalScenes = S.scenes.length || 1;
-  var etaTotalSec = Math.max(1, Math.round(totalScenes / renderRate));
-  // ponytail: fixed 300s killed the exe at 1706 scenes (eta 569s) → AE fallback.
-  // Scale with ETA: 2x ETA + 60s grace.
-  _pyPollTimeout = Math.max(300000, etaTotalSec * 2000 + 60000);
-  _jsLog("thumb","[POLL] watching donePath="+donePath+" scenes="+totalScenes+" eta="+etaTotalSec+"s timeout="+Math.round(_pyPollTimeout/1000)+"s");
+  _pyLastDone = -1;
+  _pyLastChange = Date.now();
+  _jsLog("thumb","[POLL] watching donePath="+donePath+" progress="+progressPath);
 
   // ═══════════════════════════════════════════════════════════
-  // Phase 1 — Render: show ETA countdown while the exe writes
-  // all JPEGs to the temp folder. No file injection yet.
+  // Phase 1 — Render: the helper writes a live progress file
+  // ({done,total,elapsedSec,fps,etaSec}) after every frame, so the
+  // bar and ETA show measured speed instead of a hardcoded guess.
+  // No fixed timeout: the run fails only if frames stop arriving.
   // ═══════════════════════════════════════════════════════════
   _pyPollTimer = setInterval(function(){
     _pyPollElapsed += _PY_POLL_INTERVAL;
     if(_thumbCancelled){ _stopPyPoller(); return; }
 
-    // Phase 1: show ETA only (no scenes count)
-    var elapsedSec = Math.floor(_pyPollElapsed / 1000);
-    var remaining = Math.max(0, etaTotalSec - elapsedSec);
+    var prog = _readProgressFile(progressPath);
     var subEl = $("thumb-progress-sub");
-    if(subEl) subEl.textContent = t("thumb_eta",{time:_fmtDuration(remaining)});
-    var fill = $("thumb-progress-bar-fill");
-    if(fill){
-      var pct = Math.min(100, Math.round((elapsedSec / etaTotalSec) * 100));
-      fill.style.width = pct + "%";
+    if(prog && prog.total > 0){
+      if(prog.done !== _pyLastDone){ _pyLastDone = prog.done; _pyLastChange = Date.now(); }
+      setThumbProgress(prog.done, prog.total);
+      if(subEl) subEl.textContent = t("thumb_eta",{time:_fmtDuration(prog.etaSec||0)});
+    } else if(subEl && _pyLastDone < 0){
+      subEl.textContent = t("thumb_loading");
     }
-    var cnt = $("thumb-progress-count");
-    if(cnt) cnt.textContent = "\u2248" + _fmtDuration(remaining);
 
     // Check for done flag
     var flagExists = false;
@@ -740,17 +745,17 @@ function _startPyResultPoller(donePath, resultsPath, errPath, expectedPaths, onD
 
     if(flagExists){
       _stopPyPoller();
-      _jsLog("thumb","[POLL] done flag found after "+(elapsedSec)+"s → load phase");
+      _jsLog("thumb","[POLL] done flag found after "+Math.round(_pyPollElapsed/1000)+"s → load phase");
       // Flush delay, then enter Phase 2
       setTimeout(function(){
-        _startPyLoadPhase(donePath, resultsPath, errPath, onDone, onFail);
+        _startPyLoadPhase(donePath, resultsPath, errPath, progressPath, onDone, onFail);
       }, 60);
       return;
     }
 
-    if(_pyPollElapsed >= _pyPollTimeout){
+    if(Date.now() - _pyLastChange > _PY_STALL_MS){
       _stopPyPoller();
-      onFail("thumb_gen.exe timed out after "+(_pyPollTimeout/1000)+"s");
+      onFail("thumb_gen.exe stalled: no new frame for "+Math.round(_PY_STALL_MS/1000)+"s (last done="+_pyLastDone+")");
     }
   }, _PY_POLL_INTERVAL);
 }
@@ -760,7 +765,7 @@ function _startPyResultPoller(donePath, resultsPath, errPath, expectedPaths, onD
 // Read results JSON and inject thumbnails one-by-one with
 // staggered setTimeout so user sees 1/311 → 2/311 → … → 311/311.
 // ═══════════════════════════════════════════════════════════
-function _startPyLoadPhase(donePath, resultsPath, errPath, onDone, onFail){
+function _startPyLoadPhase(donePath, resultsPath, errPath, progressPath, onDone, onFail){
   // Flush delay already passed (60ms from caller)
   var resultsJson = null;
   try{
@@ -770,6 +775,7 @@ function _startPyLoadPhase(donePath, resultsPath, errPath, onDone, onFail){
   try{ window.cep.fs.deleteFile(donePath.replace(/\\/g,"/")); }catch(e){}
   try{ window.cep.fs.deleteFile(resultsPath.replace(/\\/g,"/")); }catch(e){}
   try{ window.cep.fs.deleteFile(errPath.replace(/\\/g,"/")); }catch(e){}
+  try{ window.cep.fs.deleteFile(progressPath.replace(/\\/g,"/")); }catch(e){}
 
   if(!resultsJson){ onFail("thumb_gen.exe results file unreadable"); return; }
   var parsed;
@@ -931,7 +937,7 @@ function _doStartThumb(){
 
               if(res && res.ok && res.async && res.donePath){
                 _thumbCancelPath = res.cancelPath || _thumbCancelPath;
-                _startPyResultPoller(res.donePath, res.resultsPath, res.errPath, batch,
+                _startPyResultPoller(res.donePath, res.resultsPath, res.errPath, res.progressPath, batch,
                   function onPyDone(results){
                     if(S.thumbDone < S.scenes.length){
                       _fallbackToAE("exe finished but only "+S.thumbDone+"/"+S.scenes.length+" scenes rendered");
@@ -1434,6 +1440,7 @@ $("diag-btn").addEventListener("click",function(){
     lines.push("");
     lines.push("─ Thumb Gen ───────────────────────────");
     lines.push("thumb_gen: " + (res.thumbGenExeExists ? "✓ "+res.thumbGenExePath : "✗ NOT FOUND"));
+    lines.push("ffmpeg   : " + (res.ffmpegExeExists ? "✓ sidecar" : "✗ NOT FOUND"));
     lines.push("Plugin root: " + (res.pluginRootFromDollar||"?"));
     lines.push("");
     lines.push("─ Logs ─────────────────────────────────");

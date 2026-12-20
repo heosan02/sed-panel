@@ -2,7 +2,18 @@
 
 All notable changes to SED Panel will be documented here.
 
-## [3.6.0] — 2026-12-05
+## [3.6.1] - 2026-12-21
+
+### Changed
+- **Thumbnail generator migrated from Python/cv2 to Rust** (`rust/thumb_gen`, 389 KB static exe) with a stripped 14 MB ffmpeg sidecar (`py/ffmpeg.exe`, `libdav1d`). Random seek on the 1440p AV1 test file went from ~20s/frame (cv2) to ~0.3s/frame - a 1706-scene run now takes about 9 minutes instead of ~10 hours
+- **Live thumbnail progress**: the helper writes `sed_progress.json` (`done`, `total`, `elapsedSec`, `fps`, `etaSec`) after every frame, so the progress modal now shows real scene count and an ETA measured from actual throughput instead of a hardcoded 3 scenes/s guess
+
+### Fixed
+- **Thumbnails stuck at 0 then falling back to slow AE capture**: the jobs JSON written by AE starts with a UTF-8 BOM and both helpers rejected it; the Rust helper strips the BOM (Python used `utf-8` instead of `utf-8-sig`)
+- **Poller killed healthy long runs**: removed the fixed/estimated timeout; the run now fails only if no new frame arrives for 3 minutes
+- **Diagnostics** now report whether the `ffmpeg.exe` sidecar is present next to `thumb_gen.exe`
+
+## [3.6.0] - 2026-12-05
 
 ### Changed
 - **Full UI/UX redesign**: warm graphite palette with one sea-glass accent, Instrument Sans + Geist Mono typography, a coherent SVG icon set replacing emoji, a wider sidebar, and a pinned action footer so Cut / Delete / Export stay visible at any panel height

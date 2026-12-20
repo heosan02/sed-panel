@@ -9,7 +9,7 @@
   CHANGELOG
 ====================================================
 
-v3.6.0 — lihat CHANGELOG.md untuk riwayat versi lengkap.
+v3.6.1 — lihat CHANGELOG.md untuk riwayat versi lengkap.
   - UI/UX redesain: palet warm graphite, tipografi Instrument Sans,
     ikon SVG konsisten, sidebar lebih lebar, action footer selalu tampil.
   - Perbaikan: posisi scroll grid & daftar scene tidak melompat ke atas
@@ -72,7 +72,8 @@ com.heosan.sedpanel/
 ├── jsx/
 │   └── host.jsx              ← semua logika ExtendScript / AE
 ├── py/
-│   └── thumb_gen.exe         ← thumbnail generator (tanpa Python)
+│   ├── thumb_gen.exe         ← thumbnail generator (Rust, tanpa Python)
+│   └── ffmpeg.exe            ← decoder sidecar (libdav1d, dipanggil thumb_gen.exe)
 └── index.html                ← UI panel (HTML + CSS)
 
 ====================================================

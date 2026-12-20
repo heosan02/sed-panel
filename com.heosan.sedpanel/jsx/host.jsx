@@ -1382,7 +1382,7 @@ function _runCmd(cmd, waitForFinish){
 
 // ══════════════════════════════════════════════════════════
 // THUMBNAIL RUNNER — compiled thumb_gen.exe
-// Uses cv2.VideoCapture via the compiled exe (no external deps).
+// Uses the Rust thumb_gen.exe + ffmpeg sidecar (py/ffmpeg.exe).
 // ~5-10x faster than bat-based approaches for large scene counts.
 // Falls back to AE's saveFrameToPng if the exe is not found.
 // ══════════════════════════════════════════════════════════
@@ -1447,6 +1447,7 @@ function runThumbGenExe(batchJson, exePath){
         var resultsPath = tmpDir + "\\sed_results.json";
         var errPath = tmpDir + "\\sed_exe_err.txt";
         var donePath = tmpDir + "\\sed_exe_done.flag";
+        var progressPath = tmpDir + "\\sed_progress.json";
 
         var jobsFile = new File(jobsPath);
         jobsFile.encoding = "UTF8";
@@ -1463,6 +1464,7 @@ function runThumbGenExe(batchJson, exePath){
         try{ var rf=new File(resultsPath); if(rf.exists) rf.remove(); }catch(e){}
         try{ var ef=new File(errPath);     if(ef.exists) ef.remove(); }catch(e){}
         try{ var df=new File(donePath);    if(df.exists) df.remove(); }catch(e){}
+        try{ var pf=new File(progressPath); if(pf.exists) pf.remove(); }catch(e){}
 
         var dq = String.fromCharCode(34);
         var batPath = tmpDir + "\\sed_exe_run.bat";
@@ -1470,7 +1472,7 @@ function runThumbGenExe(batchJson, exePath){
         batFile.encoding = "UTF8";
 
         var nl = "\r\n";
-        var cmdLine = dq + exePath + dq + " " + dq + jobsPath + dq;
+        var cmdLine = dq + exePath + dq + " " + dq + jobsPath + dq + " " + dq + progressPath + dq;
         var batContent =
             "@echo off" + nl +
             cmdLine +
@@ -1512,6 +1514,7 @@ function runThumbGenExe(batchJson, exePath){
             resultsPath: resultsPath,
             donePath: donePath,
             errPath: errPath,
+            progressPath: progressPath,
             jobsPath: jobsPath,
             expectedCount: batch.length
         });
@@ -1591,6 +1594,7 @@ function getFullDiagnostics(customPath){
         // thumbnail generator exe
         thumbGenExePath:   "",
         thumbGenExeExists: false,
+        ffmpegExeExists:   false,
         // CEP bridge
         jsFn_dollarFileName: $.fileName,
         pluginRootFromDollar: "",
@@ -1655,6 +1659,12 @@ function getFullDiagnostics(customPath){
             }
         }
         if(!d.thumbGenExeExists) d.errors.push("thumb_gen.exe not found at: "+d.thumbGenExePath);
+        // ffmpeg sidecar sits next to thumb_gen.exe
+        try{
+            var ffFile = new File(tgFile.parent.fsName + "/ffmpeg.exe");
+            d.ffmpegExeExists = ffFile.exists;
+            if(!d.ffmpegExeExists) d.errors.push("ffmpeg.exe not found next to thumb_gen.exe");
+        }catch(e){ d.errors.push("ffmpegExe: "+e); }
     }catch(e){ d.errors.push("thumbGenExe: "+e); }
 
     // ── Log folder ──
