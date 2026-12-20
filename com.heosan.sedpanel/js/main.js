@@ -109,7 +109,7 @@ var T={
     thumb_mode:"Thumbnail Mode",
     thumb_mode_desc:"Choose how thumbnails are generated.",
     thumb_mode_fast:"Fast (thumb_gen.exe) — generate all at once with progress popup",
-    thumb_mode_lazy:"Lazy (AE) — generate one-by-one, no popup",
+    thumb_mode_lazy:"Lazy (thumb_gen.exe) - thumbnails appear one-by-one, no popup",
     thumb_mode_saved:"Thumbnail mode saved.",
     // Merge Scene (v8.3)
     merge_scenes:"Merge",
@@ -149,7 +149,7 @@ var T={
     ob_keep_tip:"This operation <strong>cannot be undone</strong>! Make sure marked scenes are correct before executing.",
     ob_export_desc:"Mark scenes to render, then click <strong>Export → Render Queue</strong>.<br>Each scene becomes a separate composition in AE Render Queue.",
     ob_export_tip:"After export, open Window → Render Queue, set output path, then Render All.",
-    ob_thumb_desc:"Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.",
+    ob_thumb_desc:"Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses thumb_gen.exe too; AE saveFrameToPng is the fallback if it fails — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.",
     ob_thumb_tip:"Thumbnails are rendered to the temp folder, then automatically cleaned after reading. Lazy mode is best for quick previews; Fast mode is best for speed with large scene counts.",
     ob_ready_desc:"All main features explained.<br>Open <strong>About → Tutorial</strong> anytime to reopen this guide.",
     ob_ready_tip:"Set language and temp folder in Settings. Custom temp folder helps with thumbnails if AE cannot write to the extension folder.",
@@ -232,7 +232,7 @@ var T={
     thumb_mode:"Mode Thumbnail",
     thumb_mode_desc:"Pilih cara generate thumbnail.",
     thumb_mode_fast:"Fast (thumb_gen.exe) — generate semua sekaligus dengan popup progres",
-    thumb_mode_lazy:"Lazy (AE) — generate satu per satu, tanpa popup",
+    thumb_mode_lazy:"Lazy (thumb_gen.exe) - thumbnail muncul satu per satu, tanpa popup",
     thumb_mode_saved:"Mode thumbnail disimpan.",
     // Merge Scene (v8.3)
     merge_scenes:"Gabung",
@@ -272,7 +272,7 @@ var T={
     ob_keep_tip:"Operasi ini <strong>tidak bisa di-undo</strong>! Pastikan scene yang ditandai sudah benar sebelum eksekusi.",
     ob_export_desc:"Tandai scene yang ingin dirender, lalu klik <strong>Export → Render Queue</strong>.<br>Setiap scene akan menjadi komposisi terpisah di Render Queue AE.",
     ob_export_tip:"Setelah export, buka Window → Render Queue, atur output path, lalu Render All.",
-    ob_thumb_desc:"Klik <strong>Thumbs</strong> untuk generate thumbnail dari setiap scene.<br><strong>Mode Fast</strong> (default) pakai thumb_gen.exe — generate semua sekaligus dengan popup progres.<br><strong>Mode Lazy</strong> pakai AE saveFrameToPng — thumbnail muncul satu per satu tanpa popup.<br>Ganti mode di <strong>Settings → Mode Thumbnail</strong>.",
+    ob_thumb_desc:"Klik <strong>Thumbs</strong> untuk generate thumbnail dari setiap scene.<br><strong>Mode Fast</strong> (default) pakai thumb_gen.exe — generate semua sekaligus dengan popup progres.<br><strong>Mode Lazy</strong> pakai thumb_gen.exe juga; AE saveFrameToPng jadi fallback kalau gagal — thumbnail muncul satu per satu tanpa popup.<br>Ganti mode di <strong>Settings → Mode Thumbnail</strong>.",
     ob_thumb_tip:"Thumbnail dirender ke folder temp, lalu dibersihkan otomatis. Mode Lazy cocok untuk preview cepat; Mode Fast paling cepat untuk jumlah scene besar.",
     ob_ready_desc:"Semua fitur utama sudah dijelaskan.<br>Buka <strong>About → Tutorial</strong> kapan saja untuk membuka panduan ini lagi.",
     ob_ready_tip:"Atur bahasa dan folder temp di Settings. Folder temp kustom membantu thumbnail jika AE tidak bisa menulis ke folder ekstensi.",
@@ -709,6 +709,21 @@ function _readProgressFile(path){
     return JSON.parse(rd.data);
   }catch(e){ return null; }
 }
+// Lazy mode: inject each frame into the UI as soon as the helper reports it
+// done. The helper writes the JPEG before bumping `done`, and processes jobs
+// in batch order, so jobs[0..done-1] are final on disk.
+function _injectLiveThumbs(doneCount, jobs){
+  if(!jobs) return;
+  for(var i = 0; i < doneCount && i < jobs.length; i++){
+    var job = jobs[i];
+    if(S.thumbs[job.idx] === undefined){
+      var st = null;
+      try{ st = window.cep.fs.stat(job.outPath.replace(/\\/g,"/")); }catch(e){}
+      if(st && st.err === 0) acceptThumbJPG(job.idx, job.outPath, filePathToURI(job.outPath));
+    }
+  }
+  setThumbProgress(S.thumbDone, S.scenes.length);
+}
 function _startPyResultPoller(donePath, resultsPath, errPath, progressPath, expectedPaths, onDone, onFail){
   _stopPyPoller();
   _pyPollElapsed = 0;
@@ -728,11 +743,17 @@ function _startPyResultPoller(donePath, resultsPath, errPath, progressPath, expe
 
     var prog = _readProgressFile(progressPath);
     var subEl = $("thumb-progress-sub");
+    var isLazy = (S.thumbMode === "lazy");
     if(prog && prog.total > 0){
-      if(prog.done !== _pyLastDone){ _pyLastDone = prog.done; _pyLastChange = Date.now(); }
-      setThumbProgress(prog.done, prog.total);
-      if(subEl) subEl.textContent = t("thumb_eta",{time:_fmtDuration(prog.etaSec||0)});
-    } else if(subEl && _pyLastDone < 0){
+      if(prog.done !== _pyLastDone){
+        _pyLastDone = prog.done; _pyLastChange = Date.now();
+        if(isLazy) _injectLiveThumbs(prog.done, expectedPaths);
+      }
+      if(!isLazy){
+        setThumbProgress(prog.done, prog.total);
+        if(subEl) subEl.textContent = t("thumb_eta",{time:_fmtDuration(prog.etaSec||0)});
+      }
+    } else if(subEl && _pyLastDone < 0 && !isLazy){
       subEl.textContent = t("thumb_loading");
     }
 
@@ -786,10 +807,12 @@ function _startPyLoadPhase(donePath, resultsPath, errPath, progressPath, onDone,
   // Sort by scene index to guarantee correct order
   results.sort(function(a,b){ return a.idx - b.idx; });
 
-  // Reset modal: remove ETA, show "Loading X / Y" instead
-  var subEl = $("thumb-progress-sub");
-  if(subEl) subEl.textContent = t("thumb_loading");
-  setThumbProgress(0, S.scenes.length);
+  // Reset modal: remove ETA, show "Loading X / Y" instead (fast mode only)
+  if(S.thumbMode !== "lazy"){
+    var subEl = $("thumb-progress-sub");
+    if(subEl) subEl.textContent = t("thumb_loading");
+    setThumbProgress(0, S.scenes.length);
+  }
 
   var _injIdx = 0;
   var BATCH = 100;
@@ -823,13 +846,12 @@ function _doStartThumb(){
   $("thumb-cancel-btn").style.display = "";
   setThumbCount(0);
 
-  if(S.thumbMode === "lazy"){
-    _jsLog("thumb","[START] lazy mode — AE saveFrameToPng one-by-one");
-    _captureNext(0);
-    return;
+  var _isLazy = (S.thumbMode === "lazy");
+  if(_isLazy){
+    _jsLog("thumb","[START] lazy mode — live thumbnails via thumb_gen.exe (AE fallback)");
+  } else {
+    _showThumbProgressModal(S.scenes.length);
   }
-
-  _showThumbProgressModal(S.scenes.length);
   setThumbProgress(0, S.scenes.length);
 
   // Reset all per-session state
