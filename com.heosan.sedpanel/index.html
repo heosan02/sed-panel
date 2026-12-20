@@ -142,7 +142,7 @@
       <div class="ob-slide" data-slide="7">
         <div class="ob-slide-icon"><svg class="ob-icon"><use href="#i-image"/></svg></div>
         <div class="ob-slide-h" data-i18n="ob_h_thumb">Thumbnail Preview</div>
-        <div class="ob-slide-p" data-i18n="ob_thumb_desc">Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses AE's saveFrameToPng — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.</div>
+        <div class="ob-slide-p" data-i18n="ob_thumb_desc">Click <strong>Thumbs</strong> to generate thumbnails for each scene.<br><strong>Fast mode</strong> (default) uses thumb_gen.exe — generates all at once with a progress popup.<br><strong>Lazy mode</strong> uses thumb_gen.exe too; AE saveFrameToPng is the fallback if it fails — thumbnails appear one-by-one without a popup.<br>Switch modes in <strong>Settings → Thumbnail Mode</strong>.</div>
         <div class="ob-tip">
           <svg class="icon icon-sm ob-tip-icon"><use href="#i-info"/></svg>
           <span data-i18n="ob_thumb_tip">Thumbnails are rendered to the temp folder, then automatically cleaned after reading. Lazy mode is best for quick previews; Fast mode is best for speed with large scene counts.</span>
@@ -508,7 +508,7 @@
         </label>
         <label class="thumb-mode-option">
           <input type="radio" name="thumb-mode" id="thumb-mode-lazy" value="lazy">
-          <span class="thumb-mode-label" data-i18n="thumb_mode_lazy">Lazy (AE)</span>
+          <span class="thumb-mode-label" data-i18n="thumb_mode_lazy">Lazy (thumb_gen.exe)</span>
         </label>
       </div>
     </div>

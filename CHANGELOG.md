@@ -5,7 +5,8 @@ All notable changes to SED Panel will be documented here.
 ## [3.6.1] - 2026-12-21
 
 ### Changed
-- **Thumbnail generator migrated from Python/cv2 to Rust** (`rust/thumb_gen`, 389 KB static exe) with a stripped 14 MB ffmpeg sidecar (`py/ffmpeg.exe`, `libdav1d`). Random seek on the 1440p AV1 test file went from ~20s/frame (cv2) to ~0.3s/frame - a 1706-scene run now takes about 9 minutes instead of ~10 hours
+- **Thumbnail generator migrated from Python/cv2 to Rust** (`rust/thumb_gen`, ~0.4 MB static exe) with a stripped 14 MB ffmpeg sidecar (`py/ffmpeg.exe`, `libdav1d`). Random seek on the 1440p AV1 test file went from ~20s/frame (cv2) to ~0.3-0.7s/frame
+- **Dense-batch fast path**: when every thumbnail comes from one source in increasing time order and the average gap between scenes is ≤1s, the helper decodes the video once in ≤45s chunks and selects target frames by frame number instead of seeking per frame. 1706 scenes over a 17-minute 1440p AV1 file: ~13 minutes (per-seek) down to **~3.2 minutes measured**, with byte-identical frames to direct seeks; sparse and multi-source batches keep the per-seek path
 - **Live thumbnail progress**: the helper writes `sed_progress.json` (`done`, `total`, `elapsedSec`, `fps`, `etaSec`) after every frame, so the progress modal now shows real scene count and an ETA measured from actual throughput instead of a hardcoded 3 scenes/s guess
 - **Lazy mode now uses thumb_gen.exe too**: thumbnails stream into the panel one-by-one as the helper reports each frame done (no popup); AE's `saveFrameToPng` stays as the fallback when the helper is missing, stalls, or misses scenes
 

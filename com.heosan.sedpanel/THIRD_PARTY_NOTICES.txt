@@ -1,0 +1,13 @@
+Third-party notices for SED Panel
+=================================
+
+FFmpeg 8.1 - py/ffmpeg.exe
+  Static MinGW64 build with libdav1d, used only to extract video frames.
+  License: GNU Lesser General Public License v2.1 or later (LGPL-2.1-or-later)
+  Source: https://ffmpeg.org/releases/ffmpeg-8.1.tar.xz
+  License text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html
+  Build flags: rust/ffmpeg-build.sh
+
+dav1d - linked into py/ffmpeg.exe (AV1 decoder)
+  License: BSD 2-Clause
+  Source: https://code.videolan.org/videolan/dav1d
